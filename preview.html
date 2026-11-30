@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f9fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RECORD ROOM">
+<meta name="description" content="1990~2000년대 한국 감성 발라드 30곡을 LP처럼 골라 듣는 공간, 세나님의 RECORD ROOM.">
+<title>SENA'S RECORD ROOM — 1990~2000 감성 발라드 30</title>
+<style>
+/* ============================================================
+   SENA'S RECORD ROOM — 1990~2000 감성 발라드 30
+   White / ivory minimal, quiet chrome, vinyl-first.
+   ============================================================ */
+:root{
+  --white:#ffffff;
+  --snow:#f8f9fb;
+  --frost:#eef0f3;
+  --silver:#d4d8de;
+  --titanium:#a8adb5;
+  --graphite:#24262b;
+  --ink:#737780;
+  --ink-soft:#9aa0a8;
+  --hair:rgba(36,38,43,.09);
+  --hair-soft:rgba(36,38,43,.055);
+  --shadow-pill:0 1px 1px rgba(36,38,43,.03), 0 10px 30px -18px rgba(36,38,43,.20);
+  --shadow-card:0 1px 1px rgba(36,38,43,.04), 0 26px 60px -30px rgba(36,38,43,.30);
+  --shadow-deck:0 2px 3px rgba(36,38,43,.04), 0 46px 90px -46px rgba(36,38,43,.42);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-soft:cubic-bezier(.32,.72,.28,1);
+  --slot-r:0.38;
+  --slot:calc(var(--cover-h) * var(--slot-r));
+  --cover-h:clamp(300px, 48svh, 450px);
+  --pad-x:clamp(16px, 3.2vw, 40px);
+  --header-pad:clamp(12px, 2.4vw, 26px);
+  --header-h:clamp(44px, 5.4vw, 56px);
+  --top-gap:calc(var(--header-pad) + var(--header-h) + clamp(4px, 1.2vh, 16px));
+  --ry-far:-36;
+  --ry-near:-8;
+  --rack-persp:2600px;
+  --rack-baseline:clamp(4px, 1.4vh, 16px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0}
+body{
+  background:var(--white);
+  color:var(--graphite);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  letter-spacing:-.01em;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% -10%, #ffffff 0%, #fcfcfd 46%, #f5f6f9 100%),
+    linear-gradient(#ffffff, #ffffff);
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+img{display:block}
+::selection{background:rgba(36,38,43,.10)}
+
+.app{position:relative;display:flex;flex-direction:column;height:100svh;height:100dvh;min-height:100%}
+
+/* ---------------------------------------------------------- header */
+.topbar{position:relative;z-index:40;padding:var(--header-pad) var(--pad-x) 0;flex:0 0 auto}
+.pill-header{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  height:var(--header-h);padding:0 clamp(14px,2vw,22px);
+  background:rgba(255,255,255,.80);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  border:1px solid var(--hair);border-radius:999px;box-shadow:var(--shadow-pill);
+}
+.h-left,.h-right{display:flex;align-items:center;gap:12px;min-width:0}
+.brand{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:600;letter-spacing:.16em;white-space:nowrap;color:var(--graphite)}
+.logo{position:relative;width:19px;height:19px;flex:0 0 auto;border-radius:50%;
+  background:conic-gradient(from 200deg,#e7e9ee,#c9cdd4 25%,#f2f3f6 45%,#b9bec7 68%,#eceef2 88%,#e7e9ee);
+  box-shadow:inset 0 0 0 1px rgba(36,38,43,.12), 0 1px 2px rgba(36,38,43,.12)}
+.logo::after{content:"";position:absolute;inset:41%;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(36,38,43,.18)}
+.back{
+  display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 10px;margin-left:-4px;
+  border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.9);
+  font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--graphite);
+  box-shadow:0 1px 1px rgba(36,38,43,.03);
+  transition:background .25s var(--ease), transform .25s var(--ease), opacity .3s var(--ease);
+}
+.back[hidden]{display:none}
+.back:hover{background:#fff;transform:translateX(-1px)}
+.back svg{width:13px;height:13px;flex:0 0 auto}
+.meta{font-size:10px;font-weight:500;letter-spacing:.17em;color:var(--ink-soft);white-space:nowrap;text-transform:uppercase}
+.meta strong{font-size:12px;font-weight:600;color:var(--graphite);letter-spacing:.06em;margin:0 4px;font-variant-numeric:tabular-nums}
+.meta .slash{margin:0 6px;color:var(--silver)}
+
+/* ---------------------------------------------------------- views */
+.view{position:absolute;inset:0;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .55s var(--ease), transform .7s var(--ease), visibility .55s;
+}
+.view.is-active{opacity:1;visibility:visible;pointer-events:auto}
+#shelfView{transform:scale(1);padding-top:var(--top-gap)}
+#shelfView:not(.is-active){transform:scale(.985)}
+#deckView{padding-top:var(--top-gap);overflow:hidden}
+#deckView:not(.is-active){transform:scale(1.012)}
+
+/* ---------------------------------------------------------- shelf */
+.rail{
+  position:relative;flex:1 1 auto;min-height:0;
+  overflow:hidden;
+  outline:none;touch-action:pan-y;
+  cursor:grab;
+  --focus-x:50%;
+}
+.rail.is-dragging{cursor:grabbing}
+.rail.is-dragging .slot{transition:none!important}
+.rail::before,.rail::after{ /* soft edge fade */
+  content:"";position:absolute;top:0;bottom:0;width:min(9vw,120px);pointer-events:none;z-index:60;
+}
+.rail::before{left:0;background:linear-gradient(90deg,rgba(252,252,253,.96),rgba(252,252,253,0))}
+.rail::after{right:0;background:linear-gradient(270deg,rgba(252,252,253,.96),rgba(252,252,253,0))}
+.track{
+  position:absolute;inset:0;
+  perspective:var(--rack-persp);perspective-origin:50% 100%;
+}
+.slot{
+  position:absolute;left:var(--focus-x);bottom:var(--rack-baseline);
+  width:var(--cover-h);height:var(--cover-h);
+  margin-left:calc(var(--cover-h) / -2);
+  transform-origin:50% 100%;
+  transition:transform .62s var(--ease-soft), opacity .5s var(--ease), filter .5s var(--ease);
+  will-change:transform;
+}
+.cover{
+  position:absolute;inset:0;display:block;
+  border-radius:3px;overflow:hidden;background:var(--frost);
+  box-shadow:0 2px 4px rgba(36,38,43,.06), 0 26px 44px -30px rgba(36,38,43,.55);
+  transition:box-shadow .5s var(--ease);
+}
+.cover::after{content:"";position:absolute;inset:0;border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset -14px 0 24px -18px rgba(0,0,0,.5);
+  pointer-events:none}
+.cover img{width:100%;height:100%;object-fit:cover;background:var(--frost);
+  -webkit-user-drag:none;user-select:none;pointer-events:none}
+.slot.is-focus .cover{
+  box-shadow:0 8px 12px rgba(36,38,43,.10), 0 54px 80px -40px rgba(36,38,43,.60);
+}
+.cover:focus-visible{outline:2px solid var(--graphite);outline-offset:6px}
+
+/* floor shadow under the sleeves */
+.rail-shadow{
+  position:absolute;left:0;right:0;bottom:var(--rack-baseline);height:22px;z-index:1;pointer-events:none;
+  background:radial-gradient(46% 100% at 50% 0%, rgba(36,38,43,.085), rgba(36,38,43,0) 72%);
+  filter:blur(3px);
+}
+
+/* floor line + caption */
+.shelf-foot{flex:0 0 auto;position:relative;padding:0 var(--pad-x)}
+.dock{
+  display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);
+  width:min(780px,100%);margin:clamp(8px,1.6vh,18px) auto clamp(12px,2.2vh,26px);
+  padding:11px 12px 11px 12px;
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  border:1px solid var(--hair);border-radius:999px;
+  box-shadow:0 1px 1px rgba(36,38,43,.03), 0 18px 44px -26px rgba(36,38,43,.26);
+}
+.dock-num{
+  flex:0 0 auto;display:grid;place-items:center;width:clamp(38px,4.4vw,44px);aspect-ratio:1;
+  border-radius:50%;border:1px solid var(--hair);background:#fff;
+  font-size:11.5px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--graphite);
+  box-shadow:inset 0 1px 0 #fff;
+}
+.dock-now{min-width:0;flex:1 1 auto}
+.kicker{font-size:8.5px;font-weight:600;letter-spacing:.19em;color:var(--ink-soft);text-transform:uppercase}
+.dock-title{
+  margin-top:2px;font-size:clamp(13px,1.4vw,15px);font-weight:600;letter-spacing:-.012em;
+  color:var(--graphite);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:opacity .22s var(--ease);
+}
+.dock-sub{margin-top:1px;font-size:11px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-sub .dot{margin:0 5px;color:var(--silver)}
+.dock-progress{position:relative;flex:0 1 clamp(80px,22vw,230px);height:22px;display:flex;align-items:center;margin:0 2px}
+.dock-progress .bar{position:relative;width:100%;height:1.5px;border-radius:2px;background:var(--frost)}
+.dock-progress .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--silver);border-radius:2px;
+  transition:width .45s var(--ease)}
+.dock-progress .dot{position:absolute;top:50%;left:0;width:5px;height:5px;border-radius:50%;
+  background:var(--graphite);transform:translate(-50%,-50%);
+  transition:left .45s var(--ease)}
+.dock-progress .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 0 1px rgba(36,38,43,.0)}
+.dock-total{flex:0 0 auto;font-size:10.5px;letter-spacing:.1em;color:var(--ink-soft);font-variant-numeric:tabular-nums;
+  margin-right:clamp(0px,.4vw,6px)}
+.round-btn{
+  flex:0 0 auto;display:grid;place-items:center;width:clamp(30px,3.4vw,34px);aspect-ratio:1;
+  border-radius:50%;border:1px solid var(--hair);background:#fff;color:var(--graphite);
+  box-shadow:0 1px 1px rgba(36,38,43,.03);
+  transition:background .2s var(--ease), transform .2s var(--ease), border-color .2s var(--ease), opacity .2s;
+}
+.round-btn:hover{background:var(--snow);border-color:rgba(36,38,43,.16)}
+.round-btn:active{transform:scale(.94)}
+.round-btn:disabled{opacity:.35;cursor:default;transform:none}
+.round-btn svg{width:13px;height:13px}
+.dock-nav{display:flex;gap:7px;flex:0 0 auto}
+
+.shelf-hint{
+  text-align:center;font-size:10px;letter-spacing:.14em;color:var(--silver);
+  text-transform:uppercase;margin:0 0 5px;
+  transition:opacity .6s var(--ease);
+}
+.shelf-credit{
+  text-align:center;font-size:9px;letter-spacing:.12em;color:rgba(168,173,181,.7);
+  padding-bottom:max(7px, env(safe-area-inset-bottom));pointer-events:none;
+}
+
+/* ---------------------------------------------------------- deck */
+.deck-grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:minmax(248px,320px) minmax(0,1fr);
+  align-items:center;gap:clamp(26px,4.4vw,72px);
+  padding:clamp(8px,1.6vh,22px) clamp(20px,4vw,58px) clamp(10px,2vh,26px);
+}
+.deck-info{display:flex;flex-direction:column;gap:clamp(12px,1.5vw,18px);min-width:0}
+.cover-big{
+  width:min(100%,clamp(150px,19vw,282px));aspect-ratio:1;flex:0 0 auto;
+  border-radius:4px;overflow:hidden;background:var(--frost);
+  box-shadow:0 2px 5px rgba(36,38,43,.10), 0 34px 60px -34px rgba(36,38,43,.55);
+}
+.cover-big img{width:100%;height:100%;object-fit:cover}
+.info-text{min-width:0}
+.info-text .kicker{color:var(--ink-soft)}
+.deck-title{
+  margin:7px 0 0;font-size:clamp(24px,2.6vw,36px);line-height:1.16;font-weight:700;letter-spacing:-.03em;
+  color:var(--graphite);word-break:keep-all;
+}
+.deck-artist{margin-top:9px;font-size:clamp(13px,1.15vw,15px);color:#4a4e56;letter-spacing:.01em}
+.deck-album{margin-top:6px;font-size:11.5px;color:var(--ink-soft);letter-spacing:.02em;line-height:1.4}
+.deck-album .sep{margin:0 6px;color:var(--silver)}
+.deck-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 17px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.01em;
+  transition:transform .22s var(--ease), background .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
+  white-space:nowrap;
+}
+.btn svg{width:14px;height:14px;flex:0 0 auto}
+.btn-primary{background:var(--graphite);color:#fff;box-shadow:0 10px 24px -14px rgba(36,38,43,.8)}
+.btn-primary:hover{background:#33363c;transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0) scale(.985)}
+.btn-ghost{background:rgba(255,255,255,.9);border:1px solid var(--hair);color:var(--graphite)}
+.btn-ghost:hover{background:#fff;border-color:rgba(36,38,43,.18);transform:translateY(-1px)}
+.btn-ghost .arrow{opacity:.5;transition:transform .25s var(--ease), opacity .25s}
+.btn-ghost:hover .arrow{transform:translate(1px,-1px);opacity:.8}
+.deck-nav{display:flex;gap:6px}
+.preview-note{font-size:10px;letter-spacing:.04em;color:var(--silver);margin-top:-4px}
+
+#ytHost{position:fixed;right:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:0}
+.deck-time{
+  position:absolute;left:6%;bottom:7%;z-index:3;
+  font-size:clamp(7px,.8vw,9px);letter-spacing:.14em;color:#9aa0a8;
+  font-variant-numeric:tabular-nums;pointer-events:none;
+}
+
+/* turntable */
+.deck-stage{min-width:0;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.3vh,14px)}
+.deck-card{
+  position:relative;width:100%;aspect-ratio:1.3 / 1;max-height:min(68svh, 600px);
+  border-radius:clamp(20px,2.2vw,30px);
+  background:linear-gradient(158deg,#ffffff 0%,#fcfcfd 38%,#f4f5f7 78%,#eef0f3 100%);
+  border:1px solid rgba(36,38,43,.075);
+  box-shadow:var(--shadow-deck), inset 0 1px 0 #ffffff, inset 0 -26px 44px -40px rgba(36,38,43,.5);
+  overflow:hidden;
+  user-select:none;-webkit-user-select:none;
+}
+.deck-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 90% at 18% -20%, rgba(255,255,255,.9), rgba(255,255,255,0) 58%);
+}
+.screw{position:absolute;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fdfdfe, #d8dbe1 60%, #bcc0c9);
+  box-shadow:inset 0 0 0 .5px rgba(36,38,43,.22), 0 .5px 1px rgba(36,38,43,.18);opacity:.85}
+.screw.tl{left:2.6%;top:4.6%}
+.screw.tr{right:2.6%;top:4.6%}
+.screw.bl{left:2.6%;bottom:4.6%}
+.screw.br{right:2.6%;bottom:4.6%}
+
+.platter{
+  position:absolute;left:6%;top:50%;transform:translateY(-50%);
+  height:86%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, #fbfbfc 0 66%, #eef0f3 68%, #f7f8fa 100%);
+  box-shadow:inset 0 2px 6px rgba(36,38,43,.10), inset 0 -4px 10px rgba(255,255,255,.9), 0 1px 0 #fff;
+  display:grid;place-items:center;
+}
+.vinyl{
+  position:relative;width:90%;aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0 30.5%, rgba(255,255,255,.09) 31.2%, rgba(255,255,255,0) 32%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.05) 0 .5px, rgba(0,0,0,0) .5px 2.6px),
+    radial-gradient(circle at 50% 50%, #101114 0%, #191a1e 34%, #0d0e11 62%, #16171a 82%, #0a0b0d 100%);
+  box-shadow:0 16px 30px -14px rgba(15,16,18,.5), 0 2px 6px rgba(15,16,18,.32), inset 0 0 40px rgba(0,0,0,.5);
+  animation:spin 3.4s linear infinite;
+  animation-play-state:paused;
+  will-change:transform;
+}
+.vinyl.spinning{animation-play-state:running}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.vinyl::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16), inset 0 1px 2px rgba(255,255,255,.10);
+  pointer-events:none;
+}
+.sheen{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(42% 88% at 20% 26%, rgba(255,255,255,.11), rgba(255,255,255,0) 72%),
+    radial-gradient(38% 84% at 80% 74%, rgba(255,255,255,.07), rgba(255,255,255,0) 74%),
+    radial-gradient(60% 60% at 50% 50%, rgba(255,255,255,.02), rgba(255,255,255,0) 70%);
+  mix-blend-mode:screen;
+}
+.label{
+  position:absolute;inset:33%;border-radius:50%;overflow:hidden;background:#f2f3f5;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5), 0 0 0 1px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.4);
+}
+.label img{width:100%;height:100%;object-fit:cover;opacity:.97}
+.label::after{
+  content:"";position:absolute;left:50%;top:50%;width:6.5%;aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 40% 35%, #ffffff, #dfe2e7 70%, #c3c7cf);
+  box-shadow:0 0 0 1px rgba(36,38,43,.35), inset 0 1px 1px rgba(255,255,255,.9);
+}
+
+/* tonearm */
+.arm{
+  position:absolute;left:80%;top:15%;width:8px;height:55%;
+  transform-origin:50% 0%;transform:rotate(-7deg);
+  transition:transform .85s var(--ease-soft);
+  cursor:grab;touch-action:none;z-index:8;
+}
+.arm.is-dragging{cursor:grabbing;transition:none}
+.arm::before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:4px;
+  background:linear-gradient(90deg,#c3c8d0 0%,#f8f9fb 32%,#e4e7ec 55%,#b3b8c2 84%,#d6d9df 100%);
+  box-shadow:0 6px 14px rgba(36,38,43,.22), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.arm::after{
+  content:"";position:absolute;left:-8px;bottom:-17px;width:23px;height:26px;border-radius:2px 2px 4px 4px;
+  background:linear-gradient(135deg,#fdfefe 0%,#e6e9ee 34%,#c8cdd5 74%,#a9afb9 100%);
+  box-shadow:0 6px 12px rgba(36,38,43,.26), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(36,38,43,.14);
+  transform:rotate(-12deg);
+}
+.arm-grip{position:absolute;left:-17px;top:-10px;width:42px;height:calc(100% + 20px);background:transparent}
+.counterweight{
+  position:absolute;left:50%;top:-30px;width:14px;height:26px;transform:translateX(-50%);
+  border-radius:4px;
+  background:linear-gradient(90deg,#8f949d 0%,#c9ced6 28%,#a9aeb7 62%,#82878f 100%);
+  box-shadow:0 4px 10px rgba(36,38,43,.26), inset 0 1px 0 rgba(255,255,255,.55);
+  pointer-events:none;
+}
+.pivot{
+  position:absolute;left:80%;top:15%;width:clamp(28px,3vw,38px);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 36% 30%, #fcfcfd 0%, #e7e9ee 38%, #cfd3da 68%, #b3b8c1 100%);
+  box-shadow:0 6px 14px rgba(36,38,43,.24), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 4px rgba(36,38,43,.12);
+  display:grid;place-items:center;z-index:9;pointer-events:none;
+}
+.pivot::after{content:"";width:36%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%, #ffffff, #d9dde3 70%, #b9bec7);
+  box-shadow:inset 0 0 0 1px rgba(36,38,43,.18)}
+
+.deck-status{
+  position:absolute;right:6%;bottom:7%;display:flex;align-items:center;gap:7px;
+  font-size:clamp(7px,.8vw,9px);letter-spacing:.18em;color:#9aa0a8;pointer-events:none;
+}
+.status-dot{width:5px;height:5px;border-radius:50%;background:#c3c8cf;transition:background .3s, box-shadow .3s}
+.deck-card.is-playing .status-dot{background:#3f8f6b;box-shadow:0 0 0 3px rgba(63,143,107,.14);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(63,143,107,.14)}50%{box-shadow:0 0 0 5px rgba(63,143,107,.06)}}
+.deck-progress{position:absolute;left:5%;right:5%;bottom:3%;height:1.5px;border-radius:2px;background:rgba(36,38,43,.06);z-index:3}
+.deck-progress i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(36,38,43,.28);border-radius:2px;transition:width .2s linear}
+.deck-caption{font-size:11px;letter-spacing:.02em;color:var(--ink-soft);text-align:center;min-height:14px}
+
+/* ---------------------------------------------------------- responsive */
+@media (max-width: 900px){
+  :root{--slot-r:0.46;--cover-h:clamp(250px,38svh,330px);
+    --ry-far:-58;--ry-near:-6;
+    --rack-baseline:calc(50% - var(--cover-h) * 0.5)}
+  .pill-header{height:46px}
+  .brand{font-size:10px;letter-spacing:.14em}
+  .meta{font-size:9px;letter-spacing:.14em}
+  .deck-grid{
+    grid-template-columns:minmax(0,1fr);grid-auto-rows:min-content;
+    align-items:start;justify-items:center;align-content:center;gap:clamp(14px,3vw,22px);
+    padding:clamp(4px,1.2vh,12px) clamp(16px,4.6vw,28px) clamp(12px,2.2vh,22px);
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .deck-info{width:100%;max-width:520px;gap:10px}
+  .cover-big{width:clamp(78px,21vw,108px)}
+  .deck-title{font-size:clamp(20px,6.1vw,27px);margin-top:4px}
+  .deck-artist{font-size:13px;margin-top:5px}
+  .deck-album{font-size:10.5px;margin-top:4px}
+  .deck-actions{width:100%}
+  .btn{height:38px;padding:0 15px;font-size:11.5px}
+  .deck-nav{margin-left:auto}
+  .deck-stage{width:100%;max-width:560px}
+  .deck-card{aspect-ratio:1.2 / 1;max-height:none;border-radius:24px}
+  .platter{height:78%}
+  .arm,.pivot{left:85%}
+  .deck-caption{font-size:10.5px}
+  .dock{border-radius:24px;padding:10px 11px;gap:10px}
+  .dock-progress{display:none}
+  .shelf-hint{font-size:9px}
+}
+@media (max-width: 520px){
+  :root{--slot-r:0.50;--cover-h:clamp(240px,38svh,330px);
+    --ry-far:-64;--ry-near:-5;
+    --rack-baseline:calc(50% - var(--cover-h) * 0.5)}
+  .topbar{padding-top:12px}
+  .pill-header{height:42px;border-radius:22px;padding:0 12px}
+  .brand{gap:7px;font-size:9px;letter-spacing:.12em}
+  .logo{width:16px;height:16px}
+  .back{height:28px;padding:0 10px 0 8px;font-size:10.5px}
+  .meta{font-size:8.5px;letter-spacing:.1em}
+  .meta strong{font-size:10.5px;margin:0 3px}
+  .dock-total{display:none}
+  .dock-num{width:34px;font-size:10.5px}
+  .shelf-credit{font-size:8px;letter-spacing:.08em}
+  .deck-card{aspect-ratio:1.1 / 1}
+}
+@media (max-height: 620px) and (min-width: 901px){
+  :root{--cover-h:min(48svh,380px)}
+  .deck-card{max-height:60svh}
+}
+@media (prefers-reduced-motion: reduce){
+  .view,.cover,.dock-title{transition:none!important}
+  .vinyl{animation-duration:14s}
+  .deck-card.is-playing .status-dot{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="pill-header">
+      <div class="h-left">
+        <button class="back" id="backBtn" type="button" hidden aria-label="앨범 보관함으로 돌아가기">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          보관함
+        </button>
+        <div class="brand"><span class="logo" aria-hidden="true"></span>SENA'S RECORD ROOM</div>
+      </div>
+      <div class="h-right">
+        <span class="meta" id="shelfMeta">COLLECTION <strong>30</strong> RECORDS</span>
+        <span class="meta" id="deckMeta" hidden><strong id="deckCount">01</strong><span class="slash">/</span>30</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ 보관함 : LP 진열대 ============================ -->
+  <section class="view is-active" id="shelfView" aria-label="LP 진열대">
+    <div class="rail" id="rail" tabindex="0" role="listbox" aria-label="가로로 넘겨 보는 LP 30장" aria-orientation="horizontal">
+      <div class="rail-shadow"></div>
+      <div class="track" id="track"></div>
+    </div>
+
+    <div class="shelf-foot">
+      <div class="dock">
+        <div class="dock-num" id="dockNum">01</div>
+        <div class="dock-now">
+          <div class="kicker">NOW IN VIEW</div>
+          <div class="dock-title" id="dockTitle">—</div>
+          <div class="dock-sub"><span id="dockArtist">—</span><span class="dot">·</span><span id="dockYear">—</span></div>
+        </div>
+        <div class="dock-progress" aria-hidden="true">
+          <div class="bar"><i id="dockBar"></i></div>
+          <div class="dot" id="dockDot"></div>
+        </div>
+        <div class="dock-total">30</div>
+        <div class="dock-nav">
+          <button class="round-btn" id="prevBtn" type="button" aria-label="이전 앨범">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="round-btn" id="nextBtn" type="button" aria-label="다음 앨범">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="shelf-hint" id="shelfHint">드래그 · 스크롤 · ← →</div>
+      <div class="shelf-credit">COVER · ITUNES SEARCH API · FULL AUDIO · YOUTUBE</div>
+    </div>
+  </section>
+
+  <!-- ============================ 감상 : LP 턴테이블 ============================ -->
+  <section class="view" id="deckView" aria-label="LP 턴테이블">
+    <div class="deck-grid">
+
+      <div class="deck-info">
+        <div class="cover-big"><img id="bigCover" alt="" /></div>
+        <div class="info-text">
+          <div class="kicker">NOW ON THE DECK</div>
+          <h1 class="deck-title" id="deckTitle">—</h1>
+          <div class="deck-artist" id="deckArtist">—</div>
+          <div class="deck-album"><span id="deckAlbum">—</span><span class="sep">·</span><span id="deckYear">—</span></div>
+        </div>
+
+        <div class="deck-actions">
+          <button class="btn btn-primary" id="playBtn" type="button">
+            <svg id="playIcon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3.4v9.2L12.4 8 5 3.4Z" fill="currentColor"/></svg>
+            <span id="playLabel">재생</span>
+          </button>
+          <a class="btn btn-ghost" id="ytLink" href="#" target="_blank" rel="noopener noreferrer">
+            YouTube에서 전체 듣기
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M10.5 5.5H6.4M10.5 5.5v4.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="deck-nav">
+            <button class="round-btn" id="deckPrev" type="button" aria-label="이전 곡">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="round-btn" id="deckNext" type="button" aria-label="다음 곡">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="preview-note" id="previewNote">완곡 재생 (YouTube) · LP에 톤암을 올리면 재생됩니다</div>
+      </div>
+
+      <div class="deck-stage">
+        <div class="deck-card" id="deckCard">
+          <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+
+          <div class="platter">
+            <div class="vinyl" id="vinyl">
+              <div class="label"><img id="labelCover" alt="" /></div>
+            </div>
+            <div class="sheen"></div>
+          </div>
+
+          <div class="arm" id="arm" role="button" tabindex="0" aria-label="턴테이블 톤암 — LP 위로 옮기면 재생됩니다">
+            <span class="counterweight"></span>
+            <span class="arm-grip"></span>
+          </div>
+          <div class="pivot"></div>
+
+          <div class="deck-status">
+            <span class="status-dot"></span>
+            <span id="statusText">33⅓ RPM · READY</span>
+          </div>
+          <div class="deck-time" id="deckTime">00:00 / --:--</div>
+          <div class="deck-progress"><i id="deckBar"></i></div>
+        </div>
+        <div class="deck-caption" id="deckCaption">톤암을 잡아 LP 위로 옮기면 레코드가 회전합니다</div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<audio id="audio" preload="none" playsinline></audio>
+
+<!-- YouTube IFrame player for full-length playback. It stays in the DOM as a tiny
+     transparent box so mobile Safari and in-app browsers keep the audio playing
+     when it is started by a tap. -->
+<div id="ytHost" aria-hidden="true"><div id="ytFrame"></div></div>
+
+<script id="songData" type="application/json">[{"num":1,"title":"내 사랑 내 곁에","artist":"김현식","album":"김현식 Vol.6","year":1991,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/86/6b/9a/866b9a0d-bcfb-0356-a539-a90036412f1b/cover_KM0021144_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/5e/22/555e2276-f1c3-ea01-ab8b-8a3e5b3c5eaa/mzaf_7815150001364053980.plus.aac.p.m4a","seconds":267,"trackId":1804632356,"yt":"7uj3nZ730_s"},{"num":2,"title":"옛사랑","artist":"이문세","album":"이문세 7집 [VII]","year":1991,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/03/71/8c0371b9-9083-3ee8-5251-77cfe0bca87a/8804775088032.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/cf/d1/43cfd1f5-742b-dd69-d9c0-eee9544e1771/mzaf_6495880510397942504.plus.aac.p.m4a","seconds":286,"trackId":1823608078,"yt":"jdwGke-kWzs"},{"num":3,"title":"보이지 않는 사랑","artist":"신승훈","album":"Invisible Love","year":1991,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ef/ce/52/efce5250-4841-f2ff-8294-903776d025ba/cover_KM0019243_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/6c/72/a96c7277-3c36-24ac-ab91-73b075a6dc0c/mzaf_9507351162796887952.plus.aac.p.m4a","seconds":250,"trackId":1728633794,"yt":"YMrrSTZFL80"},{"num":4,"title":"그대 내게 다시","artist":"변진섭","album":"변진섭5집-그대 내게 다시","year":1992,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/9e/65/449e6572-22e1-ef8a-ead8-a655d6b15b45/8809640918612.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/21/a8/9c21a842-6e5a-6502-cd5c-1c9a7132e988/mzaf_5169647936226518032.plus.aac.p.m4a","seconds":246,"trackId":1448457728,"yt":"BZ-UhvBcbpI"},{"num":5,"title":"잊어야 한다는 마음으로","artist":"김광석","album":"김광석 3번째 노래모음","year":1992,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2a/66/23/2a662350-63a9-7700-ba31-8b294b90f44b/191953069760.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/6d/ce/2c6dceff-38e7-1f85-550c-fe5e044840d1/mzaf_2897858630123379679.plus.aac.p.m4a","seconds":258,"trackId":1501112311,"yt":"Fy9SW-cf-74"},{"num":6,"title":"기억의 습작","artist":"전람회","album":"Exhibition","year":1994,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4f/f3/49/4ff34987-c775-e42c-b3cc-1bb0baf6503d/3000.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/bb/a9/3ebba945-462e-c445-71c0-58a7ab590461/mzaf_2037309940557846662.plus.aac.p.m4a","seconds":313,"trackId":1562088525,"yt":"BGBdzQhn2CM"},{"num":7,"title":"서른 즈음에","artist":"김광석","album":"김광석 네번째","year":1994,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e6/77/ff/e677ff80-afb2-fdab-baaa-76b04f3a978c/jacket-3029.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/72/cb/e4/72cbe4b5-f1b0-ea36-3865-3e7a49f08582/mzaf_18288364007141360420.plus.aac.p.m4a","seconds":284,"trackId":1501124618,"yt":"L7lED8RtdAI"},{"num":8,"title":"달팽이","artist":"패닉","album":"Panic","year":1995,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/50/51/905051e7-d20f-0304-4a2a-dc4d90bf4133/cover_KM0021246_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/e8/b4/5be8b487-53ef-f4a3-f535-d848d28214e1/mzaf_446768552489563903.plus.aac.p.m4a","seconds":295,"trackId":1804626510,"yt":"gsLeCGz5j7s"},{"num":9,"title":"부디","artist":"윤종신","album":"공존","year":1995,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/65/5e/7a/655e7a83-85c9-562e-b022-e571209c813a/3000.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/f7/65/c3f76577-4969-5bac-3250-0278241de9fc/mzaf_14454706900295154664.plus.aac.p.m4a","seconds":287,"trackId":1562101906,"yt":"9Q4pR4AyZBY"},{"num":10,"title":"천일동안","artist":"이승환","album":"Human","year":1995,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/16/1c/f2161c9b-aaec-e8ed-e432-4fc9b008e49a/888272006155.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/c6/42/13c6421d-2c4f-4fb9-84e7-ccd9c3cbfa8c/mzaf_17838743202860107404.plus.aac.p.m4a","seconds":353,"trackId":890343217,"yt":"mMVdPKvokVc"},{"num":11,"title":"내가 너의 곁에 잠시 살았다는 걸","artist":"토이","album":"Youheeyeol","year":1996,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3e/c7/93/3ec793db-1515-4b77-52b2-0c7ac0c7c96e/mzi.hivordos.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/6e/89/f66e89d0-f699-a496-acca-0efdb5b0eeca/mzaf_10897767514445769709.plus.aac.p.m4a","seconds":312,"trackId":483520560,"yt":"FCRSRbHpV9M"},{"num":12,"title":"청혼","artist":"이소라","album":"영화에서처럼","year":1996,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/27/4d/a2274d5a-29d4-7df0-e639-4569868cf5c5/cover_KM0021212_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/76/1c/80761c72-f939-11b2-5da1-c09efd38c252/mzaf_2486998901406679374.plus.aac.p.m4a","seconds":229,"trackId":1804606722,"yt":"EaI3oIQUceY"},{"num":13,"title":"To Heaven","artist":"조성모","album":"To Heaven","year":1998,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/96/32/84/963284ce-e28b-a6cb-5b74-4d669896b226/8805115009403_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/d5/ff/2cd5ffc1-d18d-760c-8ed4-4ca2f8d38764/mzaf_13429686529275858330.plus.aac.p.m4a","seconds":250,"trackId":1692523913,"yt":"U3fGhJhGgw4"},{"num":14,"title":"여전히 아름다운지","artist":"토이","album":"A Night In Seoul (4집)","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/2b/67/3c2b6708-4f01-d1db-d897-1407fffa9fc7/76063.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/6e/e5/a96ee5c6-dd8c-ce68-a25b-2aa19b021e90/mzaf_17996418189541193370.plus.aac.p.m4a","seconds":255,"trackId":1870086916,"yt":"nuAiFzEkFZM"},{"num":15,"title":"마지막 사랑","artist":"박기영","album":"Promise","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/19/9a/b2/199ab27b-d3cf-31bc-a463-f6fefdf7c815/cover_Promise_itunes.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/51/73/bc/5173bcf4-42b8-d269-1fdf-3284c9a7fe6c/mzaf_13761556870359290177.plus.aac.p.m4a","seconds":252,"trackId":1467462673,"yt":"_O47D5wpwy8"},{"num":16,"title":"영원한 사랑","artist":"핑클","album":"White","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/af/70/ce/af70ced6-a14e-94df-de85-1954bf99d228/cover-_White.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/4b/6c/af4b6c68-bb98-4080-d368-b6958bb128d2/mzaf_2945444892665669185.plus.aac.p.m4a","seconds":249,"trackId":1456207541,"yt":"CRR9Wsqf8Ls"},{"num":17,"title":"해줄 수 없는 일","artist":"박효신","album":"해줄 수 없는 일","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/97/03/bb9703b7-37db-2cc5-ac67-89de08f7b9ad/cover_KM0021257_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/bf/02/ecbf02be-82e3-25d3-e9bc-f288e8ed9eca/mzaf_2214160516895794461.plus.aac.p.m4a","seconds":261,"trackId":1804633429,"yt":"O68hpRaQVU0"},{"num":18,"title":"다짐","artist":"조성모","album":"Let Me Love","year":2000,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/bc/ad/cb/bcadcb93-286a-196d-b090-84c599b76bb0/8809231389647_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/1b/76/891b762f-23c7-eb76-3b1f-9ebc078d45ba/mzaf_1834328170533545183.plus.aac.p.m4a","seconds":241,"trackId":1678032992,"yt":"sH_BAhP3Ozc"},{"num":19,"title":"하루","artist":"김범수","album":"Remember","year":2000,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/0c/eb/63/0ceb633f-0200-a9c8-b04b-5d2da0ed02f7/cover_KM0016569_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/ef/1d/d1/ef1dd161-9551-6c0e-e06d-7b6219902808/mzaf_6235563165020843054.plus.aac.p.m4a","seconds":281,"trackId":1657315376,"yt":"JJ6nBLWdByU"},{"num":20,"title":"벌써 일년","artist":"브라운아이즈","album":"Brown Eyes","year":2001,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/b2/0b/5f/b20b5fc2-221d-7078-3e89-fc373d049204/8809435814839_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/d5/f6/92d5f6b5-c221-9417-b21e-2861fc4e483c/mzaf_13854179285938270144.plus.aac.p.m4a","seconds":208,"trackId":1657368398,"yt":"U89YuK4SD9E"},{"num":21,"title":"다시 사랑한다 말할까","artist":"김동률","album":"기억속의 멜로디","year":2001,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/23/53/e0/2353e0e8-aaba-8ada-f75f-0091c045ef8c/3000.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fd/bd/2b/fdbd2bb2-7c68-a067-4668-f67cc92d7fde/mzaf_10507547460477072563.plus.aac.p.m4a","seconds":288,"trackId":1563046470,"yt":"DInxRru5WkU"},{"num":22,"title":"꿈에","artist":"박정현","album":"Op. 4","year":2002,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a5/12/28/a512280d-4c47-2325-099a-c2cff084e2fe/Op.4.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/c1/cd/16c1cdc9-0164-ab2f-dc27-30de2f340c81/mzaf_14384511535855796405.plus.aac.p.m4a","seconds":337,"trackId":1486690560,"yt":"aX-T7gRmsBM"},{"num":23,"title":"점점","artist":"브라운아이즈","album":"Reason 4 Breathing?","year":2002,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/23/3a/33/233a33ff-9516-3e4e-69b9-30a473f4390d/8809435814846_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/49/24/cc49246e-087b-ec83-4b0b-361a4211e19b/mzaf_13296762926944548732.plus.aac.p.m4a","seconds":212,"trackId":1652859569,"yt":"lvwSKGIYoag"},{"num":24,"title":"감기","artist":"이기찬","album":"Newstory Ⅱ","year":2002,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/74/82/05/74820507-a38d-04c3-6745-17f20f060d8d/44.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9b/95/e7/9b95e757-db6e-927e-8f51-96e3cfef5a98/mzaf_6881123343300927429.plus.aac.p.m4a","seconds":201,"trackId":1489894998,"yt":"1t5d19YqIQA"},{"num":25,"title":"Timeless","artist":"SG워너비","album":"SG Wanna Be+","year":2004,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/da/93/81/da9381dd-b6ae-29b3-fb46-a61b8441c57a/08809309171686_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/63/4e/7f634edd-85ee-be8c-4f53-5c06d2735dde/mzaf_3599924972790554841.plus.aac.p.m4a","seconds":238,"trackId":1617997270,"yt":"j_Wobf3NBJ4"},{"num":26,"title":"삭제","artist":"이승기","album":"The Dream of a Moth","year":2004,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cc/41/22/cc412226-81a0-b0c6-6d77-7a596418ef3b/cover_KM0006745_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/14/41/31144140-be23-05c6-2b80-78752fc3c03f/mzaf_2554780180339765405.plus.aac.p.m4a","seconds":253,"trackId":1638315568,"yt":"fLl1EgWv6jE"},{"num":27,"title":"바람이 분다","artist":"이소라","album":"Eyebrow Moon","year":2004,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/aa/49/7e/aa497e02-2706-27fe-8fa3-97d9fcbcf669/moon.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/b0/76/5ab07608-74e4-fa14-0438-7a54a60d3069/mzaf_9523949569664231148.plus.aac.p.m4a","seconds":237,"trackId":1448341239,"yt":"Fk__GLYSFMw"},{"num":28,"title":"겁쟁이","artist":"버즈","album":"Buzz Effect","year":2005,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/c3/f6/fec3f68e-0310-313e-2c32-a334cbb999ef/8007002.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/8d/98/c88d98ac-08c4-bec9-964d-1af3994afc0d/mzaf_11603583645763267404.plus.aac.p.m4a","seconds":284,"trackId":1454772755,"yt":"4NeEkPJfX7U"},{"num":29,"title":"두 사람","artist":"성시경","album":"다시 꿈꾸고 싶다","year":2005,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/08/90/43/08904391-d938-2cbc-086b-25eb60b32775/8809784722922.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/67/09/70670969-9323-3eea-0684-902af8d16ee9/mzaf_12054836259576634722.plus.aac.p.m4a","seconds":256,"trackId":1543850531,"yt":"z9q1iOAcSO0"},{"num":30,"title":"애인 있어요","artist":"이은미","album":"Lee Eun Mee The Best Collection : 2000~2011","year":2005,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/00/62/85/0062858c-8338-ac5b-4661-d1c8ef33a6bb/191953297002.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/b2/e7/81/b2e78133-4e13-c5d7-8f51-d5906dd66b3e/mzaf_15100232804270364094.plus.aac.p.m4a","seconds":248,"trackId":1699565097,"yt":"iy6pXVh6OCQ"}]</script>
+<script>
+(function () {
+  "use strict";
+
+  var SONGS = JSON.parse(document.getElementById("songData").textContent);
+  var TOTAL = SONGS.length;
+
+  var rail = document.getElementById("rail");
+  var track = document.getElementById("track");
+  var dockNum = document.getElementById("dockNum");
+  var dockTitle = document.getElementById("dockTitle");
+  var dockArtist = document.getElementById("dockArtist");
+  var dockYear = document.getElementById("dockYear");
+  var dockBar = document.getElementById("dockBar");
+  var dockDot = document.getElementById("dockDot");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var shelfView = document.getElementById("shelfView");
+  var deckView = document.getElementById("deckView");
+  var backBtn = document.getElementById("backBtn");
+  var shelfMeta = document.getElementById("shelfMeta");
+  var deckMeta = document.getElementById("deckMeta");
+  var deckCount = document.getElementById("deckCount");
+  var deckTitle = document.getElementById("deckTitle");
+  var deckArtist = document.getElementById("deckArtist");
+  var deckAlbum = document.getElementById("deckAlbum");
+  var deckYear = document.getElementById("deckYear");
+  var bigCover = document.getElementById("bigCover");
+  var labelCover = document.getElementById("labelCover");
+  var ytLink = document.getElementById("ytLink");
+  var playBtn = document.getElementById("playBtn");
+  var playLabel = document.getElementById("playLabel");
+  var playIcon = document.getElementById("playIcon");
+  var deckPrev = document.getElementById("deckPrev");
+  var deckNext = document.getElementById("deckNext");
+  var deckCard = document.getElementById("deckCard");
+  var vinyl = document.getElementById("vinyl");
+  var arm = document.getElementById("arm");
+  var statusText = document.getElementById("statusText");
+  var deckBar = document.getElementById("deckBar");
+  var deckCaption = document.getElementById("deckCaption");
+  var previewNote = document.getElementById("previewNote");
+  var audio = document.getElementById("audio");
+
+  var rackStyle = getComputedStyle(document.documentElement);
+  function num(name, dflt) { var v = parseFloat(rackStyle.getPropertyValue(name)); return isFinite(v) ? v : dflt; }
+  var RY_FAR = num("--ry-far", -82);
+  var RY_NEAR = num("--ry-near", -58);
+
+  var slots = [];
+  var focusIndex = 0;
+  var current = 0;
+  var view = "shelf";
+  var playing = false;
+
+  var REST_ANGLE = -7;
+  var PLAY_ANGLE = 50;
+  var CUE_THRESHOLD = 28;
+
+  var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+
+  /* ---------------------------------------------------- build the rack */
+  SONGS.forEach(function (s, i) {
+    var slot = document.createElement("div");
+    slot.className = "slot";
+    slot.setAttribute("role", "listitem");
+    slot.setAttribute("aria-label", pad2(s.num) + " " + s.title + " — " + s.artist + " (" + s.year + ")");
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cover";
+    btn.setAttribute("tabindex", "-1");
+    btn.setAttribute("aria-label", pad2(s.num) + " " + s.title + " — " + s.artist + " 감상하기");
+
+    var img = document.createElement("img");
+    img.src = s.art;
+    img.alt = "";
+    img.loading = i < 8 ? "eager" : "lazy";
+    img.decoding = "async";
+
+    btn.appendChild(img);
+    slot.appendChild(btn);
+    track.appendChild(slot);
+    slots.push(slot);
+
+    btn.addEventListener("click", function () {
+      if (dragMoved) return;
+      openDeck(i);
+    });
+  });
+
+  /* ---------------------------------------------------- rack geometry */
+  var rackStyle = getComputedStyle(document.documentElement);
+  function num(name, dflt) {
+    var v = parseFloat(rackStyle.getPropertyValue(name));
+    return isFinite(v) ? v : dflt;
+  }
+  var RY_FAR = num("--ry-far", -34);
+  var RY_NEAR = num("--ry-near", -8);
+
+  var pos = 0;            /* fractional index of the record at the centre */
+  var slotPx = 60;
+  var focusIndex = 0;
+  var dragMoved = false;
+
+  function wrapDelta(i, p) {
+    var d = i - p, n = TOTAL;
+    d = ((d % n) + n) % n;
+    if (d > n / 2) d -= n;
+    return d;
+  }
+
+  function measure() {
+    if (!slots.length) return;
+    readRackAngles();
+    var w = slots[0].offsetWidth || 320;
+    var r = parseFloat(getComputedStyle(rail).getPropertyValue("--slot-r"));
+    if (!isFinite(r) || r <= 0) r = 0.34;
+    slotPx = Math.max(24, w * r);
+  }
+
+  function readRackAngles() {
+    rackStyle = getComputedStyle(document.documentElement);
+    RY_FAR = num("--ry-far", -34);
+    RY_NEAR = num("--ry-near", -8);
+  }
+
+  function render() {
+    if (render._lastW !== window.innerWidth) {
+      render._lastW = window.innerWidth;
+      readRackAngles();
+      measure();
+    }
+    var nearest = 0, bestD = Infinity;
+    for (var i = 0; i < slots.length; i++) {
+      var d = wrapDelta(i, pos);
+      var ad = Math.abs(d);
+      var el = slots[i];
+      if (ad > 6.4) {
+        if (el.style.opacity !== "0") {
+          el.style.opacity = "0";
+          el.style.pointerEvents = "none";
+        }
+        continue;
+      }
+      if (ad < bestD) { bestD = ad; nearest = i; }
+      var t = Math.min(ad / 3.3, 1);
+      var ry = RY_FAR + (RY_NEAR - RY_FAR) * Math.pow(1 - t, 1.2);
+      var sc = 1 - 0.085 * t;
+      el.style.opacity = ad > 5.4 ? String(Math.max(0, 1 - (ad - 5.4) / 1)) : "1";
+      el.style.pointerEvents = "auto";
+      el.style.transform = "translate3d(" + (d * slotPx).toFixed(2) + "px,0,0) rotateY(" +
+        ry.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+      el.style.zIndex = String(420 - Math.round(ad * 14));
+      el.firstElementChild.style.filter = "brightness(" + (1 - 0.085 * t).toFixed(3) + ")";
+    }
+    setFocus(nearest);
+  }
+
+  function setFocus(i) {
+    if (i === focusIndex && dockTitle.textContent === SONGS[i].title) return;
+    focusIndex = i;
+    var s = SONGS[i];
+    dockNum.textContent = pad2(s.num);
+    dockTitle.textContent = s.title;
+    dockArtist.textContent = s.artist;
+    dockYear.textContent = s.year + "년";
+    for (var k = 0; k < slots.length; k++) slots[k].classList.toggle("is-focus", k === i);
+    var frac = ((pos % TOTAL) + TOTAL) % TOTAL;
+    var ratio = TOTAL > 1 ? frac / (TOTAL - 1) : 0;
+    ratio = clamp(ratio, 0, 1);
+    dockBar.style.width = (ratio * 100).toFixed(2) + "%";
+    dockDot.style.left = (ratio * 100).toFixed(2) + "%";
+    prevBtn.disabled = false;
+    nextBtn.disabled = false;
+  }
+
+  function snapTo(i) {
+    pos = pos + wrapDelta(i, pos);
+    render();
+  }
+  function goTo(i) { snapTo(i); }
+  function stepTo(dir) { snapTo(Math.round(pos) + dir); }
+
+  function scheduleSnap(delay) {
+    window.clearTimeout(scheduleSnap._t);
+    scheduleSnap._t = window.setTimeout(function () {
+      var target = Math.round(pos);
+      if (Math.abs(pos - target) > 0.002) snapTo(target);
+    }, delay || 170);
+  }
+
+  /* wheel → spin the rack */
+  rail.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!delta) return;
+    rail.classList.add("is-dragging");
+    pos += delta / 260;
+    render();
+    scheduleSnap(150);
+    window.clearTimeout(rail._dragOff);
+    rail._dragOff = window.setTimeout(function () { rail.classList.remove("is-dragging"); }, 190);
+  }, { passive: false });
+
+  /* drag / swipe */
+  var drag = { on: false, id: null, x0: 0, pos0: 0, lastX: 0, lastT: 0, v: 0 };
+  rail.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag.on = true;
+    drag.id = e.pointerId;
+    drag.x0 = drag.lastX = e.clientX;
+    drag.pos0 = pos;
+    drag.lastT = performance.now();
+    drag.v = 0;
+    dragMoved = false;
+    drag.captured = false;
+    rail.classList.add("is-dragging");
+  });
+  rail.addEventListener("pointermove", function (e) {
+    if (!drag.on || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0;
+    if (Math.abs(dx) > 6) {
+      dragMoved = true;
+      if (!drag.captured) {
+        drag.captured = true;
+        try { rail.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+    var now = performance.now();
+    var dt = Math.max(1, now - drag.lastT);
+    drag.v = (e.clientX - drag.lastX) / dt;
+    drag.lastX = e.clientX;
+    drag.lastT = now;
+    pos = drag.pos0 - dx / slotPx;
+    render();
+  });
+  function endDrag(e) {
+    if (!drag.on) return;
+    drag.on = false;
+    rail.classList.remove("is-dragging");
+    var flick = -drag.v * 170 / slotPx;      /* px/ms → slots */
+    if (Math.abs(flick) > 0.45) flick = Math.sign(flick) * 0.45;
+    snapTo(Math.round(pos + flick));
+    if (dragMoved) window.setTimeout(function () { dragMoved = false; }, 60);
+  }
+  rail.addEventListener("pointerup", endDrag);
+  rail.addEventListener("pointercancel", endDrag);
+  rail.addEventListener("lostpointercapture", function () {
+    if (drag.on) endDrag();
+  });
+
+  /* keyboard */
+  rail.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); stepTo(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); stepTo(-1); }
+    else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+    else if (e.key === "End") { e.preventDefault(); goTo(TOTAL - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDeck(focusIndex); }
+  });
+
+  prevBtn.addEventListener("click", function () { stepTo(-1); });
+  nextBtn.addEventListener("click", function () { stepTo(1); });
+
+  window.addEventListener("resize", function () {
+    measure(); render();
+  });
+
+  /* ---------------------------------------------------- deck */
+  function setView(next) {
+    if (view === next) return;
+    view = next;
+    var onDeck = next === "deck";
+    deckView.classList.toggle("is-active", onDeck);
+    shelfView.classList.toggle("is-active", !onDeck);
+    backBtn.hidden = !onDeck;
+    shelfMeta.hidden = onDeck;
+    deckMeta.hidden = !onDeck;
+    if (!onDeck) {
+      stop(true);
+      rail.focus({ preventScroll: true });
+    }
+  }
+
+  function fillDeck(i) {
+    var s = SONGS[i];
+    deckCount.textContent = pad2(s.num);
+    deckTitle.textContent = s.title;
+    deckArtist.textContent = s.artist;
+    deckAlbum.textContent = s.album;
+    deckYear.textContent = s.year;
+    bigCover.src = s.art;
+    bigCover.alt = s.title + " — " + s.artist + " 앨범 커버";
+    labelCover.src = s.art;
+    labelCover.alt = "";
+    ytLink.href = s.yt
+      ? "https://www.youtube.com/watch?v=" + encodeURIComponent(s.yt)
+      : "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.artist + " " + s.title);
+    deckBar.style.width = "0%";
+    setTime(0, 0);
+    previewNote.textContent = s.ytBlocked
+      ? "이 곡은 30초 미리듣기로 재생됩니다"
+      : "완곡 재생 (YouTube) · 톤암을 내리면 재생됩니다";
+  }
+
+  function openDeck(i) {
+    current = i;
+    fillDeck(i);
+    stop(true);
+    setView("deck");
+    window.scrollTo(0, 0);
+  }
+
+  function setArm(angle, animate) {
+    arm.style.transition = animate === false ? "none" : "";
+    arm.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
+  }
+
+  function setSpin(on) {
+    vinyl.classList.toggle("spinning", on);
+    deckCard.classList.toggle("is-playing", on);
+  }
+
+  function setStatus(txt) { statusText.textContent = "33⅓ RPM · " + txt; }
+
+  function setPlayUI(on) {
+    playLabel.textContent = on ? "일시정지" : "재생";
+    playIcon.innerHTML = on
+      ? '<path d="M5.2 3.6h1.9v8.8H5.2zM8.9 3.6h1.9v8.8H8.9z" fill="currentColor"/>'
+      : '<path d="M5 3.4v9.2L12.4 8 5 3.4Z" fill="currentColor"/>';
+  }
+
+  /* ---------------------------------------------------- playback engine
+     Two routes for one button:
+       1. YouTube IFrame player — the full song, inside a tiny hidden box.
+       2. iTunes 30-second preview — the fallback when YouTube refuses a video
+          (embed blocked: error 101/150, deleted, or the API never arrives).
+     Everything the deck shows (spinning record, status line, clock, progress)
+     follows the player's own state, not the tap.                              */
+
+  var deckTime = document.getElementById("deckTime");
+  var yt = { player: null, ready: false, loading: false, failed: false, index: -1, pending: false };
+  var audioMode = false;
+  var ytTicker = null;
+  var autoNextTimer = null;
+  var ytArmTimer = null;
+
+  function fmtTime(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var m = Math.floor(t / 60), s = t % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function setTime(cur, dur) {
+    deckTime.textContent = fmtTime(cur) + " / " + (dur > 0 ? fmtTime(dur) : "--:--");
+  }
+
+  /* ------------------------------------------------ YouTube IFrame API */
+  function loadYouTubeApi() {
+    if (window.YT && window.YT.Player) { onYtApiReady(); return; }
+    if (yt.loading || yt.failed) return;
+    yt.loading = true;
+    var tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    tag.onerror = function () { yt.failed = true; yt.loading = false; };
+    document.head.appendChild(tag);
+  }
+
+  /* the API calls this global once its player library is in place */
+  window.onYouTubeIframeAPIReady = function () { onYtApiReady(); };
+
+  function onYtApiReady() {
+    if (yt.player || yt.failed) return;
+    if (!(window.YT && window.YT.Player)) return;
+    var origin = (location.protocol === "http:" || location.protocol === "https:") ? location.origin : "";
+    try {
+      yt.player = new YT.Player("ytFrame", {
+        width: "160", height: "90",
+        videoId: (SONGS[0] && SONGS[0].yt) || "",
+        playerVars: {
+          autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0,
+          modestbranding: 1, iv_load_policy: 3, fs: 0, enablejsapi: 1, origin: origin
+        },
+        events: {
+          onReady: function () {
+            yt.ready = true;
+            yt.loading = false;
+            try { yt.player.setVolume(100); } catch (e) {}
+            if (yt.pending) { yt.pending = false; if (view === "deck") play(); }
+          },
+          onStateChange: function (e) { onYtState(e.data); },
+          onError: function (e) { onYtError(e.data); }
+        }
+      });
+    } catch (e) {
+      yt.failed = true;
+      yt.loading = false;
+    }
+  }
+
+  function startTicker() {
+    stopTicker();
+    ytTicker = window.setInterval(function () {
+      if (audioMode || view !== "deck") return;
+      if (!yt.ready || !yt.player) return;
+      var c = 0, d = 0;
+      try { c = yt.player.getCurrentTime() || 0; d = yt.player.getDuration() || 0; } catch (e) { return; }
+      if (d > 0) {
+        setTime(c, d);
+        deckBar.style.width = Math.min(100, (c / d) * 100).toFixed(2) + "%";
+      }
+    }, 400);
+  }
+  function stopTicker() {
+    if (ytTicker) { window.clearInterval(ytTicker); ytTicker = null; }
+  }
+
+  function onYtState(state) {
+    if (view !== "deck") return;
+    if (yt.index !== current) return;
+    if (state === 1 || state === 3) {              /* PLAYING / BUFFERING */
+      playing = true;
+      audioMode = false;
+      setSpin(true);
+      setPlayUI(true);
+      setStatus(state === 3 ? "LOADING" : "PLAYING");
+      if (state === 1) {
+        deckCaption.textContent = "톤암을 들어 올리면 재생이 멈춥니다";
+        previewNote.textContent = "완곡 재생 (YouTube) · LP와 함께 흘러갑니다";
+      }
+      startTicker();
+    } else if (state === 2) {                       /* PAUSED */
+      playing = false;
+      setSpin(false);
+      setPlayUI(false);
+      setStatus("PAUSED");
+      deckCaption.textContent = "일시정지 · 톤암을 다시 내리면 이어서 재생됩니다";
+      stopTicker();
+    } else if (state === 0) {                       /* ENDED */
+      onTrackEnded();
+    }
+  }
+
+  function onYtError(code) {
+    var s = SONGS[yt.index];
+    if (!s) return;
+    s.ytBlocked = true;
+    stopTicker();
+    setSpin(false);
+    setPlayUI(false);
+    setStatus("PREVIEW");
+    previewNote.textContent = "이 곡은 YouTube에서 막혀 30초 미리듣기로 재생합니다";
+    deckCaption.textContent = "YouTube에서 이 영상을 재생할 수 없어 미리듣기로 전환합니다 · 아래 링크에서 전체 곡을 들을 수 있어요";
+    if (yt.index === current && view === "deck") audioPlay();
+  }
+
+  function onTrackEnded() {
+    playing = false;
+    setSpin(false);
+    setPlayUI(false);
+    stopTicker();
+    var dur = 0;
+    try { dur = yt.player.getDuration() || 0; } catch (e) {}
+    if (dur > 0) { deckBar.style.width = "100%"; setTime(dur, dur); }
+    if (view !== "deck") { setArm(REST_ANGLE, true); return; }
+    var next = (current + 1) % TOTAL;
+    deckCaption.textContent = "다음 곡으로 넘어갑니다 · " + SONGS[next].artist + " " + SONGS[next].title;
+    window.clearTimeout(autoNextTimer);
+    autoNextTimer = window.setTimeout(function () {
+      autoNextTimer = null;
+      if (view !== "deck") return;
+      current = next;
+      fillDeck(current);
+      snapTo(current);
+      play();
+    }, 1200);
+  }
+
+  /* ------------------------------------------------ 30-second preview */
+  function audioPlay() {
+    var s = SONGS[current];
+    if (!s || !s.preview) return;
+    audioMode = true;
+    stopTicker();
+    if (yt.ready && yt.player) { try { yt.player.pauseVideo(); } catch (e) {} }
+    if (audio.getAttribute("data-idx") !== String(current)) {
+      audio.setAttribute("data-idx", String(current));
+      audio.src = s.preview;
+    }
+    var p = audio.play();
+    playing = true;
+    setArm(PLAY_ANGLE, true);
+    setSpin(true);
+    setPlayUI(true);
+    setStatus("PLAYING");
+    setTime(0, 30);
+    deckCaption.textContent = "30초 미리듣기 · 전체 곡은 아래 YouTube 링크에서";
+    if (p && p.catch) p.catch(function () {
+      playing = false;
+      setSpin(false);
+      setArm(REST_ANGLE, true);
+      setPlayUI(false);
+      setStatus("READY");
+    });
+  }
+
+  /* ------------------------------------------------ the one button */
+  function play() {
+    var s = SONGS[current];
+    if (!s) return;
+    window.clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+    window.clearTimeout(ytArmTimer);
+
+    /* arm lands on the record straight away, inside the tap */
+    setArm(PLAY_ANGLE, true);
+
+    if (s.ytBlocked || !s.yt) { audioPlay(); return; }
+
+    if (yt.ready && yt.player) {
+      try { audio.pause(); } catch (e) {}
+      audioMode = false;
+      playing = true;
+      setSpin(true);
+      setPlayUI(true);
+      setStatus("PLAYING");
+      deckBar.style.width = "0%";
+      setTime(0, s.seconds || 0);
+      if (yt.index !== current) {
+        yt.index = current;
+        try { yt.player.loadVideoById({ videoId: s.yt, startSeconds: 0 }); } catch (e) {}
+      }
+      try { yt.player.setVolume(100); } catch (e) {}
+      try { yt.player.playVideo(); } catch (e) {}
+      previewNote.textContent = "완곡 재생 (YouTube) · LP와 함께 흘러갑니다";
+      startTicker();
+      return;
+    }
+
+    if (!yt.failed) {
+      /* the player library is still arriving — hold the tap and start on ready */
+      yt.pending = true;
+      playing = true;
+      setSpin(true);
+      setPlayUI(true);
+      setStatus("LOADING");
+      previewNote.textContent = "YouTube 플레이어를 준비하고 있습니다";
+      loadYouTubeApi();
+      ytArmTimer = window.setTimeout(function () {
+        if (yt.ready || view !== "deck") return;
+        yt.pending = false;
+        previewNote.textContent = "YouTube가 늦게 응답해 30초 미리듣기로 시작합니다";
+        audioPlay();
+      }, 7000);
+      return;
+    }
+
+    audioPlay();
+  }
+
+  function stop(resetArm) {
+    playing = false;
+    window.clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+    window.clearTimeout(ytArmTimer);
+    yt.pending = false;
+    stopTicker();
+    try { audio.pause(); } catch (e) {}
+    if (yt.ready && yt.player) { try { yt.player.pauseVideo(); } catch (e) {} }
+    setSpin(false);
+    setPlayUI(false);
+    setStatus("READY");
+    if (resetArm) setArm(REST_ANGLE, true);
+    deckBar.style.width = "0%";
+    setTime(0, 0);
+    deckCaption.textContent = "톤암을 잡아 LP 위로 옮기면 레코드가 회전합니다";
+  }
+
+  function toggle() {
+    if (playing) stop(true);
+    else play();
+  }
+
+  playBtn.addEventListener("click", toggle);
+  backBtn.addEventListener("click", function () { setView("shelf"); });
+
+  function stepTrack(dir) {
+    var wasPlaying = playing;
+    current = (current + dir + TOTAL) % TOTAL;
+    fillDeck(current);
+    snapTo(current);
+    stop(true);
+    if (wasPlaying) play();
+  }
+  deckPrev.addEventListener("click", function () { stepTrack(-1); });
+  deckNext.addEventListener("click", function () { stepTrack(1); });
+
+  /* ---------------- preview audio events (fallback route) */
+  audio.addEventListener("ended", function () {
+    playing = false;
+    setSpin(false);
+    setArm(REST_ANGLE, true);
+    setPlayUI(false);
+    setStatus("READY");
+    deckBar.style.width = "100%";
+    deckCaption.textContent = "미리듣기가 끝났습니다 · 전체 곡은 아래 YouTube 링크에서 들을 수 있어요";
+  });
+  audio.addEventListener("error", function () {
+    if (audio.getAttribute("data-idx") === null) return;
+    playing = false;
+    setSpin(false);
+    setArm(REST_ANGLE, true);
+    setPlayUI(false);
+    setStatus("NO SIGNAL");
+    deckCaption.textContent = "미리듣기를 불러오지 못했습니다 · 아래 링크로 들을 수 있어요";
+  });
+  audio.addEventListener("timeupdate", function () {
+    if (!audioMode) return;
+    var d = audio.duration;
+    if (!d || !isFinite(d)) return;
+    setTime(audio.currentTime, d);
+    deckBar.style.width = ((audio.currentTime / d) * 100).toFixed(2) + "%";
+  });
+
+  /* click the record to play / pause */
+  document.querySelector(".platter").addEventListener("click", function () { toggle(); });
+
+  /* tonearm drag */
+  var armDrag = { on: false, id: null, startAngle: REST_ANGLE, angle: REST_ANGLE };
+  function angleFromEvent(e) {
+    var r = deckCard.getBoundingClientRect();
+    var px = r.left + r.width * 0.79;
+    var py = r.top + r.height * 0.13;
+    var dx = e.clientX - px;
+    var dy = e.clientY - py;
+    if (dy < 8) dy = 8;
+    var deg = Math.atan2(-dx, dy) * 180 / Math.PI;
+    return clamp(deg, -18, 62);
+  }
+
+  arm.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    armDrag.on = true;
+    armDrag.id = e.pointerId;
+    armDrag.startAngle = playing ? PLAY_ANGLE : REST_ANGLE;
+    armDrag.angle = armDrag.startAngle;
+    arm.classList.add("is-dragging");
+    try { arm.setPointerCapture(e.pointerId); } catch (err) {}
+    if (playing) stop(false);
+  });
+  arm.addEventListener("pointermove", function (e) {
+    if (!armDrag.on) return;
+    armDrag.angle = angleFromEvent(e);
+    setArm(armDrag.angle, false);
+    if (armDrag.angle <= CUE_THRESHOLD) {
+      setStatus("CUE");
+      vinyl.classList.add("spinning");
+    }
+  });
+  function endArmDrag() {
+    if (!armDrag.on) return;
+    armDrag.on = false;
+    arm.classList.remove("is-dragging");
+    var cue = armDrag.angle <= CUE_THRESHOLD;
+    if (cue) { play(); }
+    else {
+      setSpin(false);
+      stop(true);
+    }
+  }
+  arm.addEventListener("pointerup", endArmDrag);
+  arm.addEventListener("pointercancel", endArmDrag);
+  arm.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); play(); }
+    if (e.key === "ArrowRight" || e.key === "Escape") { e.preventDefault(); stop(true); }
+  });
+
+  /* global keys */
+  document.addEventListener("keydown", function (e) {
+    if (view === "shelf" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (e.key === "ArrowRight") { e.preventDefault(); stepTo(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepTo(-1); }
+      else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+      else if (e.key === "End") { e.preventDefault(); goTo(TOTAL - 1); }
+      else if (e.key === "Enter") { e.preventDefault(); openDeck(focusIndex); }
+    }
+    if (view === "deck") {
+      if (e.key === "Escape") { setView("shelf"); }
+      else if (e.key === " ") { e.preventDefault(); toggle(); }
+      else if (e.key === "ArrowRight") { deckNext.click(); }
+      else if (e.key === "ArrowLeft") { deckPrev.click(); }
+    }
+  });
+
+  /* ---------------------------------------------------- boot */
+  function boot() {
+    measure();
+    pos = 0;
+    render();
+    requestAnimationFrame(function () {
+      measure();
+      render();
+    });
+  }
+  loadYouTubeApi();
+  if (document.readyState === "complete") boot();
+  else window.addEventListener("load", boot);
+  window.addEventListener("orientationchange", function () {
+    setTimeout(function () { measure(); render(); }, 260);
+  });
+
+  /* image fallback: keep a warm gradient if a cover cannot load */
+  track.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG") { t.style.visibility = "hidden"; }
+  }, true);
+
+  window.__recordRoom = {
+    songs: SONGS, open: openDeck, goTo: goTo, play: play, stop: stop,
+    toggles: toggle, current: function () { return current; },
+    ytState: function () {
+      var st = null, cur = 0, dur = 0, vid = null;
+      if (yt.ready && yt.player) {
+        try { st = yt.player.getPlayerState(); cur = yt.player.getCurrentTime(); dur = yt.player.getDuration();
+              vid = (yt.player.getVideoData() || {}).video_id; } catch (e) {}
+      }
+      return { ready: yt.ready, failed: yt.failed, index: yt.index, current: current,
+               state: st, time: cur, duration: dur, videoId: vid, audioMode: audioMode } ;
+    },
+    refreshRack: function () {
+      rackStyle = getComputedStyle(document.documentElement);
+      RY_FAR = num("--ry-far", -34);
+      RY_NEAR = num("--ry-near", -8);
+      measure(); render();
+    }
+  };
+})();
+</script>
+</body>
+</html>
