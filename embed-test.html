@@ -15,44 +15,44 @@ const IDS = ["7uj3nZ730_s","jdwGke-kWzs","YMrrSTZFL80","BZ-UhvBcbpI","Fy9SW-cf-7
 const results = [];
 window.__results = results;
 window.__done = false;
-let player, cur = null;
-function log(t){ document.getElementById('log').textContent = t; document.getElementById('res').textContent = JSON.stringify(results, null, 0); }
+let player, err = null;
+function log(t){ document.getElementById('log').textContent = t; document.getElementById('res').textContent = JSON.stringify(results); }
 function onYouTubeIframeAPIReady(){
   player = new YT.Player('p', {
     height:'180', width:'320', videoId: IDS[0],
     playerVars:{ autoplay:0, controls:0, playsinline:1, rel:0, origin: location.origin },
     events:{
       onReady: ()=>run(),
-      onStateChange: e=>{ if (cur && !cur.settled) { cur.states.push(e.data); if (e.data===1){ cur.settled=true; cur.resolve({state:'PLAYING'}); } } },
-      onError: e=>{ if (cur && !cur.settled){ cur.settled=true; cur.resolve({error:e.data}); } }
+      onError: e=>{ err = e.data; }
     }
   });
 }
 function testOne(id){
+  err = null;
   return new Promise(resolve=>{
-    cur = {id, states:[], settled:false, resolve};
     const t0 = performance.now();
-    try { player.loadVideoById({videoId:id, startSeconds:0}); player.mute(); } catch(e){ cur.settled=true; return resolve({error:'throw:'+e.message}); }
+    try { player.loadVideoById({videoId:id, startSeconds:0}); player.mute(); player.playVideo(); }
+    catch(e){ return resolve({error:'throw:'+e.message}); }
     const timer = setInterval(()=>{
-      if (cur.settled){ clearInterval(timer); return; }
-      if (performance.now()-t0 > 9000){
-        cur.settled = true; clearInterval(timer);
-        resolve({timeout:true, plState: player.getPlayerState ? player.getPlayerState() : null});
-      }
-    }, 250);
+      let dur = 0, st = null, title = null;
+      try { dur = player.getDuration(); } catch(e){}
+      try { st = player.getPlayerState(); } catch(e){}
+      try { title = (player.getVideoData()||{}).title; } catch(e){}
+      if (err !== null){ clearInterval(timer); try{player.pauseVideo();}catch(e){}
+        return resolve({error:err, dur:Math.round(dur||0)}); }
+      if (dur > 0 && (st===1||st===3)){ clearInterval(timer); try{player.pauseVideo();}catch(e){}
+        return resolve({ok:true, dur:Math.round(dur), title}); }
+      if (performance.now()-t0 > 12000){ clearInterval(timer); try{player.pauseVideo();}catch(e){}
+        return resolve({timeout:true, dur:Math.round(dur||0), plState:st, title}); }
+    }, 200);
   }).then(r=>{
-    let dur=null, title=null;
-    try { dur = Math.round(player.getDuration()); } catch(e){}
-    try { title = (player.getVideoData()||{}).title; } catch(e){}
-    try { player.pauseVideo(); } catch(e){}
-    const rec = Object.assign({id, dur, title}, r);
-    results.push(rec);
-    log((results.length)+'/'+IDS.length+' '+id+' '+JSON.stringify(r));
-    return rec;
+    results.push(Object.assign({id}, r));
+    log(results.length+'/'+IDS.length+' '+id+' '+JSON.stringify(r));
+    return r;
   });
 }
 async function run(){
-  for (const id of IDS){ await testOne(id); await new Promise(r=>setTimeout(r,300)); }
+  for (const id of IDS){ await testOne(id); await new Promise(r=>setTimeout(r,250)); }
   window.__done = true; log('done');
 }
 </script>
