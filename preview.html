@@ -913,6 +913,7 @@ img{display:block}
   var ytTicker = null;
   var autoNextTimer = null;
   var ytArmTimer = null;
+  var adShown = false;
 
   function fmtTime(t) {
     t = Math.max(0, Math.floor(t || 0));
@@ -967,11 +968,36 @@ img{display:block}
     }
   }
 
+  /* YouTube may put a commercial in front of a song; the deck says so instead of
+     reporting the ad's clock as the song's. */
+  function isAdPlaying() {
+    if (!yt.ready || !yt.player) return false;
+    var s = SONGS[current];
+    if (!s || !s.yt) return false;
+    try {
+      var vd = yt.player.getVideoData() || {};
+      return !!vd.video_id && vd.video_id !== s.yt;
+    } catch (e) { return false; }
+  }
+
   function startTicker() {
     stopTicker();
     ytTicker = window.setInterval(function () {
       if (audioMode || view !== "deck") return;
       if (!yt.ready || !yt.player) return;
+      if (isAdPlaying()) {
+        if (!adShown) {
+          adShown = true;
+          setStatus("AD");
+          deckCaption.textContent = "YouTube 광고가 재생 중입니다 · 곧 곡이 시작됩니다";
+        }
+        return;
+      }
+      if (adShown) {
+        adShown = false;
+        setStatus("PLAYING");
+        deckCaption.textContent = "톤암을 들어 올리면 재생이 멈춥니다";
+      }
       var c = 0, d = 0;
       try { c = yt.player.getCurrentTime() || 0; d = yt.player.getDuration() || 0; } catch (e) { return; }
       if (d > 0) {
@@ -1080,6 +1106,7 @@ img{display:block}
     window.clearTimeout(autoNextTimer);
     autoNextTimer = null;
     window.clearTimeout(ytArmTimer);
+    adShown = false;
 
     /* arm lands on the record straight away, inside the tap */
     setArm(PLAY_ANGLE, true);
@@ -1133,6 +1160,7 @@ img{display:block}
     autoNextTimer = null;
     window.clearTimeout(ytArmTimer);
     yt.pending = false;
+    adShown = false;
     stopTicker();
     try { audio.pause(); } catch (e) {}
     if (yt.ready && yt.player) { try { yt.player.pauseVideo(); } catch (e) {} }
