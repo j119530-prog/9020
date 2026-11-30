@@ -257,6 +257,13 @@ img{display:block}
 .deck-nav{display:flex;gap:6px}
 .preview-note{font-size:10px;letter-spacing:.04em;color:var(--silver);margin-top:-4px}
 
+#ytHost{position:fixed;right:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:0}
+.deck-time{
+  position:absolute;left:6%;bottom:7%;z-index:3;
+  font-size:clamp(7px,.8vw,9px);letter-spacing:.14em;color:#9aa0a8;
+  font-variant-numeric:tabular-nums;pointer-events:none;
+}
+
 /* turntable */
 .deck-stage{min-width:0;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.3vh,14px)}
 .deck-card{
@@ -481,7 +488,7 @@ img{display:block}
         </div>
       </div>
       <div class="shelf-hint" id="shelfHint">드래그 · 스크롤 · ← →</div>
-      <div class="shelf-credit">COVER &amp; PREVIEW · ITUNES SEARCH API</div>
+      <div class="shelf-credit">COVER · ITUNES SEARCH API · FULL AUDIO · YOUTUBE</div>
     </div>
   </section>
 
@@ -516,7 +523,7 @@ img{display:block}
             </button>
           </div>
         </div>
-        <div class="preview-note" id="previewNote">30초 미리듣기 · LP에 톤암을 올리면 재생됩니다</div>
+        <div class="preview-note" id="previewNote">완곡 재생 (YouTube) · LP에 톤암을 올리면 재생됩니다</div>
       </div>
 
       <div class="deck-stage">
@@ -540,6 +547,7 @@ img{display:block}
             <span class="status-dot"></span>
             <span id="statusText">33⅓ RPM · READY</span>
           </div>
+          <div class="deck-time" id="deckTime">00:00 / --:--</div>
           <div class="deck-progress"><i id="deckBar"></i></div>
         </div>
         <div class="deck-caption" id="deckCaption">톤암을 잡아 LP 위로 옮기면 레코드가 회전합니다</div>
@@ -552,7 +560,12 @@ img{display:block}
 
 <audio id="audio" preload="none" playsinline></audio>
 
-<script id="songData" type="application/json">[{"num":1,"title":"내 사랑 내 곁에","artist":"김현식","album":"김현식 Vol.6","year":1991,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/86/6b/9a/866b9a0d-bcfb-0356-a539-a90036412f1b/cover_KM0021144_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/5e/22/555e2276-f1c3-ea01-ab8b-8a3e5b3c5eaa/mzaf_7815150001364053980.plus.aac.p.m4a","seconds":267,"trackId":1804632356},{"num":2,"title":"옛사랑","artist":"이문세","album":"이문세 7집 [VII]","year":1991,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/03/71/8c0371b9-9083-3ee8-5251-77cfe0bca87a/8804775088032.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/cf/d1/43cfd1f5-742b-dd69-d9c0-eee9544e1771/mzaf_6495880510397942504.plus.aac.p.m4a","seconds":286,"trackId":1823608078},{"num":3,"title":"보이지 않는 사랑","artist":"신승훈","album":"Invisible Love","year":1991,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ef/ce/52/efce5250-4841-f2ff-8294-903776d025ba/cover_KM0019243_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/6c/72/a96c7277-3c36-24ac-ab91-73b075a6dc0c/mzaf_9507351162796887952.plus.aac.p.m4a","seconds":250,"trackId":1728633794},{"num":4,"title":"그대 내게 다시","artist":"변진섭","album":"변진섭5집-그대 내게 다시","year":1992,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/9e/65/449e6572-22e1-ef8a-ead8-a655d6b15b45/8809640918612.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/21/a8/9c21a842-6e5a-6502-cd5c-1c9a7132e988/mzaf_5169647936226518032.plus.aac.p.m4a","seconds":246,"trackId":1448457728},{"num":5,"title":"잊어야 한다는 마음으로","artist":"김광석","album":"김광석 3번째 노래모음","year":1992,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2a/66/23/2a662350-63a9-7700-ba31-8b294b90f44b/191953069760.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/6d/ce/2c6dceff-38e7-1f85-550c-fe5e044840d1/mzaf_2897858630123379679.plus.aac.p.m4a","seconds":258,"trackId":1501112311},{"num":6,"title":"기억의 습작","artist":"전람회","album":"Exhibition","year":1994,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4f/f3/49/4ff34987-c775-e42c-b3cc-1bb0baf6503d/3000.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/bb/a9/3ebba945-462e-c445-71c0-58a7ab590461/mzaf_2037309940557846662.plus.aac.p.m4a","seconds":313,"trackId":1562088525},{"num":7,"title":"서른 즈음에","artist":"김광석","album":"김광석 네번째","year":1994,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e6/77/ff/e677ff80-afb2-fdab-baaa-76b04f3a978c/jacket-3029.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/72/cb/e4/72cbe4b5-f1b0-ea36-3865-3e7a49f08582/mzaf_18288364007141360420.plus.aac.p.m4a","seconds":284,"trackId":1501124618},{"num":8,"title":"달팽이","artist":"패닉","album":"Panic","year":1995,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/50/51/905051e7-d20f-0304-4a2a-dc4d90bf4133/cover_KM0021246_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/e8/b4/5be8b487-53ef-f4a3-f535-d848d28214e1/mzaf_446768552489563903.plus.aac.p.m4a","seconds":295,"trackId":1804626510},{"num":9,"title":"부디","artist":"윤종신","album":"공존","year":1995,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/65/5e/7a/655e7a83-85c9-562e-b022-e571209c813a/3000.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/f7/65/c3f76577-4969-5bac-3250-0278241de9fc/mzaf_14454706900295154664.plus.aac.p.m4a","seconds":287,"trackId":1562101906},{"num":10,"title":"천일동안","artist":"이승환","album":"Human","year":1995,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/16/1c/f2161c9b-aaec-e8ed-e432-4fc9b008e49a/888272006155.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/c6/42/13c6421d-2c4f-4fb9-84e7-ccd9c3cbfa8c/mzaf_17838743202860107404.plus.aac.p.m4a","seconds":353,"trackId":890343217},{"num":11,"title":"내가 너의 곁에 잠시 살았다는 걸","artist":"토이","album":"Youheeyeol","year":1996,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3e/c7/93/3ec793db-1515-4b77-52b2-0c7ac0c7c96e/mzi.hivordos.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/6e/89/f66e89d0-f699-a496-acca-0efdb5b0eeca/mzaf_10897767514445769709.plus.aac.p.m4a","seconds":312,"trackId":483520560},{"num":12,"title":"청혼","artist":"이소라","album":"영화에서처럼","year":1996,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/27/4d/a2274d5a-29d4-7df0-e639-4569868cf5c5/cover_KM0021212_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/76/1c/80761c72-f939-11b2-5da1-c09efd38c252/mzaf_2486998901406679374.plus.aac.p.m4a","seconds":229,"trackId":1804606722},{"num":13,"title":"To Heaven","artist":"조성모","album":"To Heaven","year":1998,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/96/32/84/963284ce-e28b-a6cb-5b74-4d669896b226/8805115009403_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/d5/ff/2cd5ffc1-d18d-760c-8ed4-4ca2f8d38764/mzaf_13429686529275858330.plus.aac.p.m4a","seconds":250,"trackId":1692523913},{"num":14,"title":"여전히 아름다운지","artist":"토이","album":"A Night In Seoul (4집)","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/2b/67/3c2b6708-4f01-d1db-d897-1407fffa9fc7/76063.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/6e/e5/a96ee5c6-dd8c-ce68-a25b-2aa19b021e90/mzaf_17996418189541193370.plus.aac.p.m4a","seconds":255,"trackId":1870086916},{"num":15,"title":"마지막 사랑","artist":"박기영","album":"Promise","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/19/9a/b2/199ab27b-d3cf-31bc-a463-f6fefdf7c815/cover_Promise_itunes.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/51/73/bc/5173bcf4-42b8-d269-1fdf-3284c9a7fe6c/mzaf_13761556870359290177.plus.aac.p.m4a","seconds":252,"trackId":1467462673},{"num":16,"title":"영원한 사랑","artist":"핑클","album":"White","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/af/70/ce/af70ced6-a14e-94df-de85-1954bf99d228/cover-_White.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/4b/6c/af4b6c68-bb98-4080-d368-b6958bb128d2/mzaf_2945444892665669185.plus.aac.p.m4a","seconds":249,"trackId":1456207541},{"num":17,"title":"해줄 수 없는 일","artist":"박효신","album":"해줄 수 없는 일","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/97/03/bb9703b7-37db-2cc5-ac67-89de08f7b9ad/cover_KM0021257_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/bf/02/ecbf02be-82e3-25d3-e9bc-f288e8ed9eca/mzaf_2214160516895794461.plus.aac.p.m4a","seconds":261,"trackId":1804633429},{"num":18,"title":"다짐","artist":"조성모","album":"Let Me Love","year":2000,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/bc/ad/cb/bcadcb93-286a-196d-b090-84c599b76bb0/8809231389647_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/1b/76/891b762f-23c7-eb76-3b1f-9ebc078d45ba/mzaf_1834328170533545183.plus.aac.p.m4a","seconds":241,"trackId":1678032992},{"num":19,"title":"하루","artist":"김범수","album":"Remember","year":2000,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/0c/eb/63/0ceb633f-0200-a9c8-b04b-5d2da0ed02f7/cover_KM0016569_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/ef/1d/d1/ef1dd161-9551-6c0e-e06d-7b6219902808/mzaf_6235563165020843054.plus.aac.p.m4a","seconds":281,"trackId":1657315376},{"num":20,"title":"벌써 일년","artist":"브라운아이즈","album":"Brown Eyes","year":2001,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/b2/0b/5f/b20b5fc2-221d-7078-3e89-fc373d049204/8809435814839_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/d5/f6/92d5f6b5-c221-9417-b21e-2861fc4e483c/mzaf_13854179285938270144.plus.aac.p.m4a","seconds":208,"trackId":1657368398},{"num":21,"title":"다시 사랑한다 말할까","artist":"김동률","album":"기억속의 멜로디","year":2001,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/23/53/e0/2353e0e8-aaba-8ada-f75f-0091c045ef8c/3000.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fd/bd/2b/fdbd2bb2-7c68-a067-4668-f67cc92d7fde/mzaf_10507547460477072563.plus.aac.p.m4a","seconds":288,"trackId":1563046470},{"num":22,"title":"꿈에","artist":"박정현","album":"Op. 4","year":2002,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a5/12/28/a512280d-4c47-2325-099a-c2cff084e2fe/Op.4.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/c1/cd/16c1cdc9-0164-ab2f-dc27-30de2f340c81/mzaf_14384511535855796405.plus.aac.p.m4a","seconds":337,"trackId":1486690560},{"num":23,"title":"점점","artist":"브라운아이즈","album":"Reason 4 Breathing?","year":2002,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/23/3a/33/233a33ff-9516-3e4e-69b9-30a473f4390d/8809435814846_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/49/24/cc49246e-087b-ec83-4b0b-361a4211e19b/mzaf_13296762926944548732.plus.aac.p.m4a","seconds":212,"trackId":1652859569},{"num":24,"title":"감기","artist":"이기찬","album":"Newstory Ⅱ","year":2002,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/74/82/05/74820507-a38d-04c3-6745-17f20f060d8d/44.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9b/95/e7/9b95e757-db6e-927e-8f51-96e3cfef5a98/mzaf_6881123343300927429.plus.aac.p.m4a","seconds":201,"trackId":1489894998},{"num":25,"title":"Timeless","artist":"SG워너비","album":"SG Wanna Be+","year":2004,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/da/93/81/da9381dd-b6ae-29b3-fb46-a61b8441c57a/08809309171686_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/63/4e/7f634edd-85ee-be8c-4f53-5c06d2735dde/mzaf_3599924972790554841.plus.aac.p.m4a","seconds":238,"trackId":1617997270},{"num":26,"title":"삭제","artist":"이승기","album":"The Dream of a Moth","year":2004,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cc/41/22/cc412226-81a0-b0c6-6d77-7a596418ef3b/cover_KM0006745_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/14/41/31144140-be23-05c6-2b80-78752fc3c03f/mzaf_2554780180339765405.plus.aac.p.m4a","seconds":253,"trackId":1638315568},{"num":27,"title":"바람이 분다","artist":"이소라","album":"Eyebrow Moon","year":2004,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/aa/49/7e/aa497e02-2706-27fe-8fa3-97d9fcbcf669/moon.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/b0/76/5ab07608-74e4-fa14-0438-7a54a60d3069/mzaf_9523949569664231148.plus.aac.p.m4a","seconds":237,"trackId":1448341239},{"num":28,"title":"겁쟁이","artist":"버즈","album":"Buzz Effect","year":2005,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/c3/f6/fec3f68e-0310-313e-2c32-a334cbb999ef/8007002.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/8d/98/c88d98ac-08c4-bec9-964d-1af3994afc0d/mzaf_11603583645763267404.plus.aac.p.m4a","seconds":284,"trackId":1454772755},{"num":29,"title":"두 사람","artist":"성시경","album":"다시 꿈꾸고 싶다","year":2005,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/08/90/43/08904391-d938-2cbc-086b-25eb60b32775/8809784722922.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/67/09/70670969-9323-3eea-0684-902af8d16ee9/mzaf_12054836259576634722.plus.aac.p.m4a","seconds":256,"trackId":1543850531},{"num":30,"title":"애인 있어요","artist":"이은미","album":"Lee Eun Mee The Best Collection : 2000~2011","year":2005,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/00/62/85/0062858c-8338-ac5b-4661-d1c8ef33a6bb/191953297002.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/b2/e7/81/b2e78133-4e13-c5d7-8f51-d5906dd66b3e/mzaf_15100232804270364094.plus.aac.p.m4a","seconds":248,"trackId":1699565097}]</script>
+<!-- YouTube IFrame player for full-length playback. It stays in the DOM as a tiny
+     transparent box so mobile Safari and in-app browsers keep the audio playing
+     when it is started by a tap. -->
+<div id="ytHost" aria-hidden="true"><div id="ytFrame"></div></div>
+
+<script id="songData" type="application/json">[{"num":1,"title":"내 사랑 내 곁에","artist":"김현식","album":"김현식 Vol.6","year":1991,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/86/6b/9a/866b9a0d-bcfb-0356-a539-a90036412f1b/cover_KM0021144_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/5e/22/555e2276-f1c3-ea01-ab8b-8a3e5b3c5eaa/mzaf_7815150001364053980.plus.aac.p.m4a","seconds":267,"trackId":1804632356,"yt":"7uj3nZ730_s"},{"num":2,"title":"옛사랑","artist":"이문세","album":"이문세 7집 [VII]","year":1991,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/03/71/8c0371b9-9083-3ee8-5251-77cfe0bca87a/8804775088032.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/cf/d1/43cfd1f5-742b-dd69-d9c0-eee9544e1771/mzaf_6495880510397942504.plus.aac.p.m4a","seconds":286,"trackId":1823608078,"yt":"jdwGke-kWzs"},{"num":3,"title":"보이지 않는 사랑","artist":"신승훈","album":"Invisible Love","year":1991,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ef/ce/52/efce5250-4841-f2ff-8294-903776d025ba/cover_KM0019243_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/6c/72/a96c7277-3c36-24ac-ab91-73b075a6dc0c/mzaf_9507351162796887952.plus.aac.p.m4a","seconds":250,"trackId":1728633794,"yt":"YMrrSTZFL80"},{"num":4,"title":"그대 내게 다시","artist":"변진섭","album":"변진섭5집-그대 내게 다시","year":1992,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/9e/65/449e6572-22e1-ef8a-ead8-a655d6b15b45/8809640918612.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/21/a8/9c21a842-6e5a-6502-cd5c-1c9a7132e988/mzaf_5169647936226518032.plus.aac.p.m4a","seconds":246,"trackId":1448457728,"yt":"BZ-UhvBcbpI"},{"num":5,"title":"잊어야 한다는 마음으로","artist":"김광석","album":"김광석 3번째 노래모음","year":1992,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2a/66/23/2a662350-63a9-7700-ba31-8b294b90f44b/191953069760.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/6d/ce/2c6dceff-38e7-1f85-550c-fe5e044840d1/mzaf_2897858630123379679.plus.aac.p.m4a","seconds":258,"trackId":1501112311,"yt":"Fy9SW-cf-74"},{"num":6,"title":"기억의 습작","artist":"전람회","album":"Exhibition","year":1994,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4f/f3/49/4ff34987-c775-e42c-b3cc-1bb0baf6503d/3000.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/bb/a9/3ebba945-462e-c445-71c0-58a7ab590461/mzaf_2037309940557846662.plus.aac.p.m4a","seconds":313,"trackId":1562088525,"yt":"BGBdzQhn2CM"},{"num":7,"title":"서른 즈음에","artist":"김광석","album":"김광석 네번째","year":1994,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e6/77/ff/e677ff80-afb2-fdab-baaa-76b04f3a978c/jacket-3029.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/72/cb/e4/72cbe4b5-f1b0-ea36-3865-3e7a49f08582/mzaf_18288364007141360420.plus.aac.p.m4a","seconds":284,"trackId":1501124618,"yt":"L7lED8RtdAI"},{"num":8,"title":"달팽이","artist":"패닉","album":"Panic","year":1995,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/50/51/905051e7-d20f-0304-4a2a-dc4d90bf4133/cover_KM0021246_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/e8/b4/5be8b487-53ef-f4a3-f535-d848d28214e1/mzaf_446768552489563903.plus.aac.p.m4a","seconds":295,"trackId":1804626510,"yt":"gsLeCGz5j7s"},{"num":9,"title":"부디","artist":"윤종신","album":"공존","year":1995,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/65/5e/7a/655e7a83-85c9-562e-b022-e571209c813a/3000.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/f7/65/c3f76577-4969-5bac-3250-0278241de9fc/mzaf_14454706900295154664.plus.aac.p.m4a","seconds":287,"trackId":1562101906,"yt":"9Q4pR4AyZBY"},{"num":10,"title":"천일동안","artist":"이승환","album":"Human","year":1995,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/16/1c/f2161c9b-aaec-e8ed-e432-4fc9b008e49a/888272006155.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/c6/42/13c6421d-2c4f-4fb9-84e7-ccd9c3cbfa8c/mzaf_17838743202860107404.plus.aac.p.m4a","seconds":353,"trackId":890343217,"yt":"mMVdPKvokVc"},{"num":11,"title":"내가 너의 곁에 잠시 살았다는 걸","artist":"토이","album":"Youheeyeol","year":1996,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3e/c7/93/3ec793db-1515-4b77-52b2-0c7ac0c7c96e/mzi.hivordos.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/6e/89/f66e89d0-f699-a496-acca-0efdb5b0eeca/mzaf_10897767514445769709.plus.aac.p.m4a","seconds":312,"trackId":483520560,"yt":"FCRSRbHpV9M"},{"num":12,"title":"청혼","artist":"이소라","album":"영화에서처럼","year":1996,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/27/4d/a2274d5a-29d4-7df0-e639-4569868cf5c5/cover_KM0021212_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/76/1c/80761c72-f939-11b2-5da1-c09efd38c252/mzaf_2486998901406679374.plus.aac.p.m4a","seconds":229,"trackId":1804606722,"yt":"EaI3oIQUceY"},{"num":13,"title":"To Heaven","artist":"조성모","album":"To Heaven","year":1998,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/96/32/84/963284ce-e28b-a6cb-5b74-4d669896b226/8805115009403_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/d5/ff/2cd5ffc1-d18d-760c-8ed4-4ca2f8d38764/mzaf_13429686529275858330.plus.aac.p.m4a","seconds":250,"trackId":1692523913,"yt":"U3fGhJhGgw4"},{"num":14,"title":"여전히 아름다운지","artist":"토이","album":"A Night In Seoul (4집)","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/2b/67/3c2b6708-4f01-d1db-d897-1407fffa9fc7/76063.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/6e/e5/a96ee5c6-dd8c-ce68-a25b-2aa19b021e90/mzaf_17996418189541193370.plus.aac.p.m4a","seconds":255,"trackId":1870086916,"yt":"nuAiFzEkFZM"},{"num":15,"title":"마지막 사랑","artist":"박기영","album":"Promise","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/19/9a/b2/199ab27b-d3cf-31bc-a463-f6fefdf7c815/cover_Promise_itunes.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/51/73/bc/5173bcf4-42b8-d269-1fdf-3284c9a7fe6c/mzaf_13761556870359290177.plus.aac.p.m4a","seconds":252,"trackId":1467462673,"yt":"_O47D5wpwy8"},{"num":16,"title":"영원한 사랑","artist":"핑클","album":"White","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/af/70/ce/af70ced6-a14e-94df-de85-1954bf99d228/cover-_White.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/4b/6c/af4b6c68-bb98-4080-d368-b6958bb128d2/mzaf_2945444892665669185.plus.aac.p.m4a","seconds":249,"trackId":1456207541,"yt":"CRR9Wsqf8Ls"},{"num":17,"title":"해줄 수 없는 일","artist":"박효신","album":"해줄 수 없는 일","year":1999,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/97/03/bb9703b7-37db-2cc5-ac67-89de08f7b9ad/cover_KM0021257_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/bf/02/ecbf02be-82e3-25d3-e9bc-f288e8ed9eca/mzaf_2214160516895794461.plus.aac.p.m4a","seconds":261,"trackId":1804633429,"yt":"O68hpRaQVU0"},{"num":18,"title":"다짐","artist":"조성모","album":"Let Me Love","year":2000,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/bc/ad/cb/bcadcb93-286a-196d-b090-84c599b76bb0/8809231389647_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/1b/76/891b762f-23c7-eb76-3b1f-9ebc078d45ba/mzaf_1834328170533545183.plus.aac.p.m4a","seconds":241,"trackId":1678032992,"yt":"sH_BAhP3Ozc"},{"num":19,"title":"하루","artist":"김범수","album":"Remember","year":2000,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/0c/eb/63/0ceb633f-0200-a9c8-b04b-5d2da0ed02f7/cover_KM0016569_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/ef/1d/d1/ef1dd161-9551-6c0e-e06d-7b6219902808/mzaf_6235563165020843054.plus.aac.p.m4a","seconds":281,"trackId":1657315376,"yt":"JJ6nBLWdByU"},{"num":20,"title":"벌써 일년","artist":"브라운아이즈","album":"Brown Eyes","year":2001,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/b2/0b/5f/b20b5fc2-221d-7078-3e89-fc373d049204/8809435814839_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/d5/f6/92d5f6b5-c221-9417-b21e-2861fc4e483c/mzaf_13854179285938270144.plus.aac.p.m4a","seconds":208,"trackId":1657368398,"yt":"U89YuK4SD9E"},{"num":21,"title":"다시 사랑한다 말할까","artist":"김동률","album":"기억속의 멜로디","year":2001,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/23/53/e0/2353e0e8-aaba-8ada-f75f-0091c045ef8c/3000.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fd/bd/2b/fdbd2bb2-7c68-a067-4668-f67cc92d7fde/mzaf_10507547460477072563.plus.aac.p.m4a","seconds":288,"trackId":1563046470,"yt":"DInxRru5WkU"},{"num":22,"title":"꿈에","artist":"박정현","album":"Op. 4","year":2002,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a5/12/28/a512280d-4c47-2325-099a-c2cff084e2fe/Op.4.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/c1/cd/16c1cdc9-0164-ab2f-dc27-30de2f340c81/mzaf_14384511535855796405.plus.aac.p.m4a","seconds":337,"trackId":1486690560,"yt":"aX-T7gRmsBM"},{"num":23,"title":"점점","artist":"브라운아이즈","album":"Reason 4 Breathing?","year":2002,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/23/3a/33/233a33ff-9516-3e4e-69b9-30a473f4390d/8809435814846_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/49/24/cc49246e-087b-ec83-4b0b-361a4211e19b/mzaf_13296762926944548732.plus.aac.p.m4a","seconds":212,"trackId":1652859569,"yt":"lvwSKGIYoag"},{"num":24,"title":"감기","artist":"이기찬","album":"Newstory Ⅱ","year":2002,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/74/82/05/74820507-a38d-04c3-6745-17f20f060d8d/44.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9b/95/e7/9b95e757-db6e-927e-8f51-96e3cfef5a98/mzaf_6881123343300927429.plus.aac.p.m4a","seconds":201,"trackId":1489894998,"yt":"1t5d19YqIQA"},{"num":25,"title":"Timeless","artist":"SG워너비","album":"SG Wanna Be+","year":2004,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/da/93/81/da9381dd-b6ae-29b3-fb46-a61b8441c57a/08809309171686_Cover.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/63/4e/7f634edd-85ee-be8c-4f53-5c06d2735dde/mzaf_3599924972790554841.plus.aac.p.m4a","seconds":238,"trackId":1617997270,"yt":"j_Wobf3NBJ4"},{"num":26,"title":"삭제","artist":"이승기","album":"The Dream of a Moth","year":2004,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cc/41/22/cc412226-81a0-b0c6-6d77-7a596418ef3b/cover_KM0006745_1.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/14/41/31144140-be23-05c6-2b80-78752fc3c03f/mzaf_2554780180339765405.plus.aac.p.m4a","seconds":253,"trackId":1638315568,"yt":"fLl1EgWv6jE"},{"num":27,"title":"바람이 분다","artist":"이소라","album":"Eyebrow Moon","year":2004,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/aa/49/7e/aa497e02-2706-27fe-8fa3-97d9fcbcf669/moon.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/b0/76/5ab07608-74e4-fa14-0438-7a54a60d3069/mzaf_9523949569664231148.plus.aac.p.m4a","seconds":237,"trackId":1448341239,"yt":"Fk__GLYSFMw"},{"num":28,"title":"겁쟁이","artist":"버즈","album":"Buzz Effect","year":2005,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/c3/f6/fec3f68e-0310-313e-2c32-a334cbb999ef/8007002.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/8d/98/c88d98ac-08c4-bec9-964d-1af3994afc0d/mzaf_11603583645763267404.plus.aac.p.m4a","seconds":284,"trackId":1454772755,"yt":"4NeEkPJfX7U"},{"num":29,"title":"두 사람","artist":"성시경","album":"다시 꿈꾸고 싶다","year":2005,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/08/90/43/08904391-d938-2cbc-086b-25eb60b32775/8809784722922.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/67/09/70670969-9323-3eea-0684-902af8d16ee9/mzaf_12054836259576634722.plus.aac.p.m4a","seconds":256,"trackId":1543850531,"yt":"z9q1iOAcSO0"},{"num":30,"title":"애인 있어요","artist":"이은미","album":"Lee Eun Mee The Best Collection : 2000~2011","year":2005,"art":"https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/00/62/85/0062858c-8338-ac5b-4661-d1c8ef33a6bb/191953297002.jpg/600x600bb.jpg","preview":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/b2/e7/81/b2e78133-4e13-c5d7-8f51-d5906dd66b3e/mzaf_15100232804270364094.plus.aac.p.m4a","seconds":248,"trackId":1699565097,"yt":"iy6pXVh6OCQ"}]</script>
 <script>
 (function () {
   "use strict";
@@ -849,10 +862,14 @@ img{display:block}
     bigCover.alt = s.title + " — " + s.artist + " 앨범 커버";
     labelCover.src = s.art;
     labelCover.alt = "";
-    ytLink.href = "https://www.youtube.com/results?search_query=" +
-      encodeURIComponent(s.artist + " " + s.title);
+    ytLink.href = s.yt
+      ? "https://www.youtube.com/watch?v=" + encodeURIComponent(s.yt)
+      : "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.artist + " " + s.title);
     deckBar.style.width = "0%";
-    previewNote.textContent = "30초 미리듣기 · 전체는 YouTube에서";
+    setTime(0, 0);
+    previewNote.textContent = s.ytBlocked
+      ? "이 곡은 30초 미리듣기로 재생됩니다"
+      : "완곡 재생 (YouTube) · 톤암을 내리면 재생됩니다";
   }
 
   function openDeck(i) {
@@ -882,9 +899,185 @@ img{display:block}
       : '<path d="M5 3.4v9.2L12.4 8 5 3.4Z" fill="currentColor"/>';
   }
 
-  function play() {
+  /* ---------------------------------------------------- playback engine
+     Two routes for one button:
+       1. YouTube IFrame player — the full song, inside a tiny hidden box.
+       2. iTunes 30-second preview — the fallback when YouTube refuses a video
+          (embed blocked: error 101/150, deleted, or the API never arrives).
+     Everything the deck shows (spinning record, status line, clock, progress)
+     follows the player's own state, not the tap.                              */
+
+  var deckTime = document.getElementById("deckTime");
+  var yt = { player: null, ready: false, loading: false, failed: false, index: -1, pending: false };
+  var audioMode = false;
+  var ytTicker = null;
+  var autoNextTimer = null;
+  var ytArmTimer = null;
+  var adShown = false;
+
+  function fmtTime(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var m = Math.floor(t / 60), s = t % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function setTime(cur, dur) {
+    deckTime.textContent = fmtTime(cur) + " / " + (dur > 0 ? fmtTime(dur) : "--:--");
+  }
+
+  /* ------------------------------------------------ YouTube IFrame API */
+  function loadYouTubeApi() {
+    if (window.YT && window.YT.Player) { onYtApiReady(); return; }
+    if (yt.loading || yt.failed) return;
+    yt.loading = true;
+    var tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    tag.onerror = function () { yt.failed = true; yt.loading = false; };
+    document.head.appendChild(tag);
+  }
+
+  /* the API calls this global once its player library is in place */
+  window.onYouTubeIframeAPIReady = function () { onYtApiReady(); };
+
+  function onYtApiReady() {
+    if (yt.player || yt.failed) return;
+    if (!(window.YT && window.YT.Player)) return;
+    var origin = (location.protocol === "http:" || location.protocol === "https:") ? location.origin : "";
+    try {
+      yt.player = new YT.Player("ytFrame", {
+        width: "160", height: "90",
+        videoId: (SONGS[0] && SONGS[0].yt) || "",
+        playerVars: {
+          autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0,
+          modestbranding: 1, iv_load_policy: 3, fs: 0, enablejsapi: 1, origin: origin
+        },
+        events: {
+          onReady: function () {
+            yt.ready = true;
+            yt.loading = false;
+            try { yt.player.setVolume(100); } catch (e) {}
+            if (yt.pending) { yt.pending = false; if (view === "deck") play(); }
+          },
+          onStateChange: function (e) { onYtState(e.data); },
+          onError: function (e) { onYtError(e.data); }
+        }
+      });
+    } catch (e) {
+      yt.failed = true;
+      yt.loading = false;
+    }
+  }
+
+  /* YouTube may put a commercial in front of a song; the deck says so instead of
+     reporting the ad's clock as the song's. */
+  function isAdPlaying() {
+    if (!yt.ready || !yt.player) return false;
+    var s = SONGS[current];
+    if (!s || !s.yt) return false;
+    try {
+      var vd = yt.player.getVideoData() || {};
+      return !!vd.video_id && vd.video_id !== s.yt;
+    } catch (e) { return false; }
+  }
+
+  function startTicker() {
+    stopTicker();
+    ytTicker = window.setInterval(function () {
+      if (audioMode || view !== "deck") return;
+      if (!yt.ready || !yt.player) return;
+      if (isAdPlaying()) {
+        if (!adShown) {
+          adShown = true;
+          setStatus("AD");
+          deckCaption.textContent = "YouTube 광고가 재생 중입니다 · 곧 곡이 시작됩니다";
+        }
+        return;
+      }
+      if (adShown) {
+        adShown = false;
+        setStatus("PLAYING");
+        deckCaption.textContent = "톤암을 들어 올리면 재생이 멈춥니다";
+      }
+      var c = 0, d = 0;
+      try { c = yt.player.getCurrentTime() || 0; d = yt.player.getDuration() || 0; } catch (e) { return; }
+      if (d > 0) {
+        setTime(c, d);
+        deckBar.style.width = Math.min(100, (c / d) * 100).toFixed(2) + "%";
+      }
+    }, 400);
+  }
+  function stopTicker() {
+    if (ytTicker) { window.clearInterval(ytTicker); ytTicker = null; }
+  }
+
+  function onYtState(state) {
+    if (view !== "deck") return;
+    if (yt.index !== current) return;
+    if (state === 1 || state === 3) {              /* PLAYING / BUFFERING */
+      playing = true;
+      audioMode = false;
+      setSpin(true);
+      setPlayUI(true);
+      setStatus(state === 3 ? "LOADING" : "PLAYING");
+      if (state === 1) {
+        deckCaption.textContent = "톤암을 들어 올리면 재생이 멈춥니다";
+        previewNote.textContent = "완곡 재생 (YouTube) · LP와 함께 흘러갑니다";
+      }
+      startTicker();
+    } else if (state === 2) {                       /* PAUSED */
+      playing = false;
+      setSpin(false);
+      setPlayUI(false);
+      setStatus("PAUSED");
+      deckCaption.textContent = "일시정지 · 톤암을 다시 내리면 이어서 재생됩니다";
+      stopTicker();
+    } else if (state === 0) {                       /* ENDED */
+      onTrackEnded();
+    }
+  }
+
+  function onYtError(code) {
+    var s = SONGS[yt.index];
+    if (!s) return;
+    s.ytBlocked = true;
+    stopTicker();
+    setSpin(false);
+    setPlayUI(false);
+    setStatus("PREVIEW");
+    previewNote.textContent = "이 곡은 YouTube에서 막혀 30초 미리듣기로 재생합니다";
+    deckCaption.textContent = "YouTube에서 이 영상을 재생할 수 없어 미리듣기로 전환합니다 · 아래 링크에서 전체 곡을 들을 수 있어요";
+    if (yt.index === current && view === "deck") audioPlay();
+  }
+
+  function onTrackEnded() {
+    playing = false;
+    setSpin(false);
+    setPlayUI(false);
+    stopTicker();
+    var dur = 0;
+    try { dur = yt.player.getDuration() || 0; } catch (e) {}
+    if (dur > 0) { deckBar.style.width = "100%"; setTime(dur, dur); }
+    if (view !== "deck") { setArm(REST_ANGLE, true); return; }
+    var next = (current + 1) % TOTAL;
+    deckCaption.textContent = "다음 곡으로 넘어갑니다 · " + SONGS[next].artist + " " + SONGS[next].title;
+    window.clearTimeout(autoNextTimer);
+    autoNextTimer = window.setTimeout(function () {
+      autoNextTimer = null;
+      if (view !== "deck") return;
+      current = next;
+      fillDeck(current);
+      snapTo(current);
+      play();
+    }, 1200);
+  }
+
+  /* ------------------------------------------------ 30-second preview */
+  function audioPlay() {
     var s = SONGS[current];
     if (!s || !s.preview) return;
+    audioMode = true;
+    stopTicker();
+    if (yt.ready && yt.player) { try { yt.player.pauseVideo(); } catch (e) {} }
     if (audio.getAttribute("data-idx") !== String(current)) {
       audio.setAttribute("data-idx", String(current));
       audio.src = s.preview;
@@ -895,6 +1088,8 @@ img{display:block}
     setSpin(true);
     setPlayUI(true);
     setStatus("PLAYING");
+    setTime(0, 30);
+    deckCaption.textContent = "30초 미리듣기 · 전체 곡은 아래 YouTube 링크에서";
     if (p && p.catch) p.catch(function () {
       playing = false;
       setSpin(false);
@@ -904,42 +1099,115 @@ img{display:block}
     });
   }
 
+  /* ------------------------------------------------ the one button */
+  function play() {
+    var s = SONGS[current];
+    if (!s) return;
+    window.clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+    window.clearTimeout(ytArmTimer);
+    adShown = false;
+
+    /* arm lands on the record straight away, inside the tap */
+    setArm(PLAY_ANGLE, true);
+
+    if (s.ytBlocked || !s.yt) { audioPlay(); return; }
+
+    if (yt.ready && yt.player) {
+      try { audio.pause(); } catch (e) {}
+      audioMode = false;
+      playing = true;
+      setSpin(true);
+      setPlayUI(true);
+      setStatus("PLAYING");
+      deckBar.style.width = "0%";
+      setTime(0, s.seconds || 0);
+      if (yt.index !== current) {
+        yt.index = current;
+        try { yt.player.loadVideoById({ videoId: s.yt, startSeconds: 0 }); } catch (e) {}
+      }
+      try { yt.player.setVolume(100); } catch (e) {}
+      try { yt.player.playVideo(); } catch (e) {}
+      previewNote.textContent = "완곡 재생 (YouTube) · LP와 함께 흘러갑니다";
+      startTicker();
+      return;
+    }
+
+    if (!yt.failed) {
+      /* the player library is still arriving — hold the tap and start on ready */
+      yt.pending = true;
+      playing = true;
+      setSpin(true);
+      setPlayUI(true);
+      setStatus("LOADING");
+      previewNote.textContent = "YouTube 플레이어를 준비하고 있습니다";
+      loadYouTubeApi();
+      ytArmTimer = window.setTimeout(function () {
+        if (yt.ready || view !== "deck") return;
+        yt.pending = false;
+        previewNote.textContent = "YouTube가 늦게 응답해 30초 미리듣기로 시작합니다";
+        audioPlay();
+      }, 7000);
+      return;
+    }
+
+    audioPlay();
+  }
+
   function stop(resetArm) {
     playing = false;
+    window.clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+    window.clearTimeout(ytArmTimer);
+    yt.pending = false;
+    adShown = false;
+    stopTicker();
     try { audio.pause(); } catch (e) {}
+    if (yt.ready && yt.player) { try { yt.player.pauseVideo(); } catch (e) {} }
     setSpin(false);
     setPlayUI(false);
     setStatus("READY");
     if (resetArm) setArm(REST_ANGLE, true);
     deckBar.style.width = "0%";
+    setTime(0, 0);
     deckCaption.textContent = "톤암을 잡아 LP 위로 옮기면 레코드가 회전합니다";
   }
 
+  /* pause keeps the record where it stopped; only lifting the arm rewinds the deck */
+  function pause() {
+    playing = false;
+    window.clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+    window.clearTimeout(ytArmTimer);
+    stopTicker();
+    try { audio.pause(); } catch (e) {}
+    if (!audioMode && yt.ready && yt.player) { try { yt.player.pauseVideo(); } catch (e) {} }
+    setSpin(false);
+    setPlayUI(false);
+    setStatus("PAUSED");
+    deckCaption.textContent = "일시정지 · 톤암을 다시 내리면 이어서 재생됩니다";
+  }
+
   function toggle() {
-    if (playing || !audio.paused) stop(true);
+    if (playing) pause();
     else play();
   }
 
   playBtn.addEventListener("click", toggle);
   backBtn.addEventListener("click", function () { setView("shelf"); });
 
-  deckPrev.addEventListener("click", function () {
+  function stepTrack(dir) {
     var wasPlaying = playing;
-    current = (current - 1 + TOTAL) % TOTAL;
+    current = (current + dir + TOTAL) % TOTAL;
     fillDeck(current);
     snapTo(current);
     stop(true);
     if (wasPlaying) play();
-  });
-  deckNext.addEventListener("click", function () {
-    var wasPlaying = playing;
-    current = (current + 1) % TOTAL;
-    fillDeck(current);
-    snapTo(current);
-    stop(true);
-    if (wasPlaying) play();
-  });
+  }
+  deckPrev.addEventListener("click", function () { stepTrack(-1); });
+  deckNext.addEventListener("click", function () { stepTrack(1); });
 
+  /* ---------------- preview audio events (fallback route) */
   audio.addEventListener("ended", function () {
     playing = false;
     setSpin(false);
@@ -947,7 +1215,7 @@ img{display:block}
     setPlayUI(false);
     setStatus("READY");
     deckBar.style.width = "100%";
-    deckCaption.textContent = "미리듣기가 끝났습니다 · 전체 곡은 YouTube에서 들을 수 있어요";
+    deckCaption.textContent = "미리듣기가 끝났습니다 · 전체 곡은 아래 YouTube 링크에서 들을 수 있어요";
   });
   audio.addEventListener("error", function () {
     if (audio.getAttribute("data-idx") === null) return;
@@ -959,8 +1227,10 @@ img{display:block}
     deckCaption.textContent = "미리듣기를 불러오지 못했습니다 · 아래 링크로 들을 수 있어요";
   });
   audio.addEventListener("timeupdate", function () {
+    if (!audioMode) return;
     var d = audio.duration;
     if (!d || !isFinite(d)) return;
+    setTime(audio.currentTime, d);
     deckBar.style.width = ((audio.currentTime / d) * 100).toFixed(2) + "%";
   });
 
@@ -1045,6 +1315,7 @@ img{display:block}
       render();
     });
   }
+  loadYouTubeApi();
   if (document.readyState === "complete") boot();
   else window.addEventListener("load", boot);
   window.addEventListener("orientationchange", function () {
@@ -1059,6 +1330,16 @@ img{display:block}
 
   window.__recordRoom = {
     songs: SONGS, open: openDeck, goTo: goTo, play: play, stop: stop,
+    toggles: toggle, current: function () { return current; },
+    ytState: function () {
+      var st = null, cur = 0, dur = 0, vid = null;
+      if (yt.ready && yt.player) {
+        try { st = yt.player.getPlayerState(); cur = yt.player.getCurrentTime(); dur = yt.player.getDuration();
+              vid = (yt.player.getVideoData() || {}).video_id; } catch (e) {}
+      }
+      return { ready: yt.ready, failed: yt.failed, index: yt.index, current: current,
+               state: st, time: cur, duration: dur, videoId: vid, audioMode: audioMode } ;
+    },
     refreshRack: function () {
       rackStyle = getComputedStyle(document.documentElement);
       RY_FAR = num("--ry-far", -34);
